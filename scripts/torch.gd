@@ -11,6 +11,8 @@ var _t := randf() * 10.0
 var _light: PointLight2D
 var _embers: Array = []   # [x, y, vx, vy, life]
 var _smoke: Array = []    # [x, y, life]
+var _halo: Node2D
+var _flick := 1.0
 
 
 static func light_texture() -> GradientTexture2D:
@@ -75,15 +77,26 @@ static func _spawn(level: Node, pos: Vector2, k: String) -> void:
 
 func _ready() -> void:
 	z_index = 1
-	_light = make_light(Color(1.0, 0.6, 0.22), 1.4, 190.0 if camp else 150.0)
+	_light = make_light(Color(1.0, 0.6, 0.22), 0.9, 190.0 if camp else 150.0)
 	_light.position = Vector2(4, -18) if kind == "lamp" else Vector2(0, -12)
 	add_child(_light)
+	# additive halo so the air itself glows (PointLight2D only lights sprites, not the bare sky)
+	_halo = Node2D.new()
+	_halo.z_index = 2
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_halo.material = mat
+	_halo.position = _light.position
+	_halo.draw.connect(_draw_halo)
+	add_child(_halo)
 
 
 func _process(delta: float) -> void:
 	_t += delta
 	var f := 0.85 + 0.15 * sin(_t * 17.0) + 0.08 * sin(_t * 41.0) + randf() * 0.05
-	_light.energy = f * 1.4
+	_light.energy = f * 0.9
+	_flick = f
+	_halo.queue_redraw()
 	_light.texture_scale = (190.0 if camp else 150.0) / 128.0 * (0.92 + 0.08 * f)
 	if randf() < delta * 6.0:
 		_embers.append([randf_range(-3.0, 3.0) + (4.0 if kind == "lamp" else 0.0), -14.0 if kind != "lamp" else -22.0, randf_range(-6.0, 6.0), randf_range(-26.0, -14.0), 1.0])
@@ -100,6 +113,15 @@ func _process(delta: float) -> void:
 	_smoke = _smoke.filter(func(s): return s[2] > 0.0)
 	_embers = _embers.filter(func(e): return e[4] > 0.0)
 	queue_redraw()
+
+
+func _draw_halo() -> void:
+	var tex := light_texture()
+	var big := (150.0 if camp else 120.0) * (0.9 + 0.1 * _flick)
+	var tint := Color(1.0, 0.5, 0.18, 0.11 * _flick)
+	_halo.draw_texture_rect(tex, Rect2(-big, -big, big * 2.0, big * 2.0), false, tint)
+	var core := big * 0.38
+	_halo.draw_texture_rect(tex, Rect2(-core, -core - 2.0, core * 2.0, core * 2.0), false, Color(1.0, 0.75, 0.35, 0.14 * _flick))
 
 
 func _draw() -> void:
