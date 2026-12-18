@@ -1,8 +1,7 @@
 extends CharacterBody2D
 
-const SPEED := 100.0
+const BASE_SPEED := 100.0
 const JUMP_VELOCITY := -270.0
-const MAX_HP := 3
 
 # movement feel
 const ACCEL := 900.0
@@ -24,7 +23,9 @@ const SWORD_HAND_POS := Vector2(7, -9)
 const ATTACK_TIME := 0.24
 const ATTACK_COOLDOWN := 0.34
 
-var hp := MAX_HP
+var max_hp := 3
+var speed := BASE_SPEED
+var hp := 3
 var facing := 1
 var dead := false
 var respawn_position := Vector2.ZERO
@@ -49,6 +50,8 @@ var _pogo_grace := 0.0
 @onready var slash: AnimatedSprite2D = $Pivot/Slash
 @onready var hitbox: Area2D = $Pivot/Hitbox
 @onready var pogo_box: Area2D = $PogoBox
+var _held: Node2D
+var _shots: Array[PlayerShot] = []
 
 
 func _ready() -> void:
@@ -63,11 +66,27 @@ func _ready() -> void:
 	sword.position = SWORD_REST_POS
 	sword.scale = SWORD_REST_SCALE
 	sword.z_index = -2  # behind the knight while sheathed
+	_held = preload("res://scripts/held_weapon.gd").new()
+	_held.position = Vector2(8, -4)
+	_held.z_index = 1
+	pivot.add_child(_held)
+	max_hp = GameState.max_hp()
+	hp = max_hp
+	speed = BASE_SPEED * GameState.speed_mult()
+	if not GameState.has_weapon(GameState.weapon):
+		GameState.weapon = "sword"
+	_apply_weapon_visuals()
+	if GameState.warp_in:
+		GameState.warp_in = false
+		WarpFx.play_in(self)
+	GameState.progress_changed.connect(_on_progress)
+	GameState.leveled_up.connect(_on_level_up)
 
 
 ## Registers the attack key (X / J / left mouse) and WASD alternatives at runtime.
 func _setup_inputs() -> void:
 	_add_keys("attack", [KEY_X, KEY_J])
+	_add_keys("swap", [KEY_Q, KEY_TAB])
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	InputMap.action_add_event("attack", click)
@@ -133,6 +152,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_released("ui_accept") and velocity.y < 0.0:
 		velocity.y *= JUMP_CUT
 
+	if Input.is_action_just_pressed("swap"):
+		_swap_weapon()
 	if Input.is_action_just_pressed("attack") and _cooldown <= 0.0:
 		_attack()
 
@@ -148,7 +169,7 @@ func _physics_process(delta: float) -> void:
 		if direction != 0:
 			facing = 1 if direction > 0 else -1
 			var accel := ACCEL if grounded else AIR_ACCEL
-			velocity.x = move_toward(velocity.x, direction * SPEED, accel * delta)
+			velocity.x = move_toward(velocity.x, direction * speed, accel * delta)
 		else:
 			var fric := FRICTION if grounded else AIR_FRICTION
 			velocity.x = move_toward(velocity.x, 0.0, fric * delta)
@@ -163,7 +184,10 @@ func _physics_process(delta: float) -> void:
 	_update_animation()
 
 	# blink while invulnerable
-	animated_sprite.modulate.a = 0.35 if _invuln > 0.0 and int(_invuln * 14.0) % 2 == 0 else 1.0
+	var a := 0.35 if _invuln > 0.0 and int(_invuln * 14.0) % 2 == 0 else 1.0
+	animated_sprite.modulate.a = a
+	sword.modulate.a = a
+	_held.modulate.a = a
 
 
 ## If the head clips a block corner while rising, slide sideways instead of bonking.
@@ -193,7 +217,64 @@ func _update_animation() -> void:
 		animated_sprite.play(anim)
 
 
+func _on_progress() -> void:
+	var was := max_hp
+	max_hp = GameState.max_hp()
+	if max_hp > was:
+		hp += max_hp - was
+	hp = mini(hp, max_hp)
+	speed = BASE_SPEED * GameState.speed_mult()
+
+
+func _on_level_up(lv: int) -> void:
+	max_hp = GameState.max_hp()
+	hp = max_hp
+	Fx.burst(global_position + Vector2(0, -12), Color(1, 0.9, 0.3), 30, 110.0)
+	Fx.sfx("res://assets/sounds/power_up.wav", -4.0)
+	var hud := get_tree().get_first_node_in_group("hud")
+	if hud:
+		hud.toast("LEVEL UP!  LV %d" % lv)
+
+
+func _swap_weapon() -> void:
+	GameState.cycle_weapon()
+	_apply_weapon_visuals()
+	Fx.burst(global_position + Vector2(0, -14), Color(0.9, 0.9, 1.0), 6, 40.0)
+	var hud := get_tree().get_first_node_in_group("hud")
+	if hud:
+		hud.toast(GameState.WEAPON_NAMES[GameState.weapon])
+
+
+func _apply_weapon_visuals() -> void:
+	var w := GameState.weapon
+	sword.visible = w == "sword"
+	_held.visible = w != "sword"
+	_held.kind = "bow" if w == "bow" else "staff"
+
+
+func _fire_shot() -> void:
+	_cooldown = 0.42 if GameState.weapon == "bow" else 0.75
+	pivot.scale.x = facing
+	_held.kick()
+	$SwingSound.pitch_scale = 1.6 if GameState.weapon == "bow" else 0.7
+	$SwingSound.play()
+	var shot: PlayerShot = null
+	for sh in _shots:
+		if not sh.visible:
+			shot = sh
+			break
+	if shot == null:
+		shot = PlayerShot.new()
+		get_parent().add_child(shot)
+		_shots.append(shot)
+	shot.fire(global_position + Vector2(facing * 12, -6), facing, GameState.weapon, GameState.damage())
+
+
 func _attack() -> void:
+	if GameState.weapon != "sword":
+		_fire_shot()
+		return
+	$SwingSound.pitch_scale = 1.0
 	if not is_on_floor() and Input.is_action_pressed("ui_down"):
 		_pogo()
 		return
@@ -265,7 +346,7 @@ func _on_pogo_area_entered(area: Area2D) -> void:
 
 
 func heal(amount := 1) -> void:
-	hp = mini(hp + amount, MAX_HP)
+	hp = mini(hp + amount, max_hp)
 
 
 func unlock_double_jump() -> void:
@@ -280,7 +361,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 ## Damages whatever owns the hit Area2D. Returns true if it was a valid target.
 func _strike(area: Area2D) -> bool:
 	if area.has_method("hit"):
-		area.hit(1, global_position)
+		area.hit(GameState.damage(), global_position)
 		return true
 	var target := area.get_parent()
 	if target and target.has_method("die"):
@@ -298,7 +379,7 @@ func hurt(from_position: Vector2) -> void:
 		die()
 		return
 	$HurtSound.play()
-	_invuln = 1.2
+	_invuln = 1.2 + GameState.extra_invuln()
 	_knock = 0.25
 	var away := signf(global_position.x - from_position.x)
 	if away == 0.0:
@@ -333,12 +414,12 @@ func die() -> void:
 func _respawn() -> void:
 	global_position = respawn_position
 	velocity = Vector2.ZERO
-	hp = MAX_HP
+	hp = maxi(max_hp - 1, 1)   # dying costs a heart
 	dead = false
-	_invuln = 1.5
+	_invuln = 2.5 + GameState.extra_invuln()
 	_knock = 0.0
 	animated_sprite.show()
-	sword.show()
+	_apply_weapon_visuals()
 	var cam := get_node_or_null("Camera2D") as Camera2D
 	if cam:
 		cam.reset_smoothing()
