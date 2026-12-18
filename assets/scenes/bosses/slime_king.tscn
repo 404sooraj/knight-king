@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/slime_king.gd" id="1_sk"]
+
+[node name="SlimeKing" type="CharacterBody2D"]
+script = ExtResource("1_sk")
+boss_id = "slime_king"

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/frost_slime.gd" id="1_fs"]
+
+[node name="FrostSlime" type="CharacterBody2D"]
+script = ExtResource("1_fs")
+boss_id = "frost_slime"

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/pumpkin_brute.gd" id="1_pb"]
+
+[node name="PumpkinBrute" type="CharacterBody2D"]
+script = ExtResource("1_pb")
+boss_id = "pumpkin_brute"

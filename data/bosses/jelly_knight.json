@@ -1,0 +1,71 @@
+{
+ "id": "jelly_knight",
+ "name": "JELLY KNIGHT",
+ "max_hp": 18,
+ "scale": 1.0,
+ "sheet": "res://assets/sprites/bosses/jelly_knight.png",
+ "frame": [
+  80,
+  80
+ ],
+ "anims": {
+  "idle": {
+   "row": 0,
+   "frames": 6,
+   "fps": 8,
+   "loop": true
+  },
+  "move": {
+   "row": 1,
+   "frames": 6,
+   "fps": 10,
+   "loop": true
+  },
+  "attack": {
+   "row": 2,
+   "frames": 6,
+   "fps": 10,
+   "loop": false
+  },
+  "hurt": {
+   "row": 3,
+   "frames": 2,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "frames": 8,
+   "fps": 10,
+   "loop": false
+  }
+ },
+ "body": [
+  36,
+  60
+ ],
+ "feet_offset": 40,
+ "phases": [
+  1.0,
+  0.5
+ ],
+ "speed": 40,
+ "behavior": {
+  "idle_time": 0.35,
+  "telegraph": 0.55,
+  "recover": 0.9,
+  "hurt_time": 0.2,
+  "invuln": 0.4,
+  "bash_range": 150,
+  "slash_range": 80,
+  "bash_speed": 240,
+  "bash_time": 0.4,
+  "bash_gap": 0.35,
+  "wave_speed": 150,
+  "wave_delay": 0.2,
+  "wave_gap": 0.45,
+  "slash_time": 0.6,
+  "move_time": 0.9,
+  "arena_half_width": 220
+ }
+}

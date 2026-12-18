@@ -1,0 +1,94 @@
+{
+ "id": "slime_king",
+ "name": "SLIME KING GLORP",
+ "max_hp": 30,
+ "scale": 1.0,
+ "sheet": "res://assets/sprites/bosses/slime_king.png",
+ "frame": [
+  96,
+  96
+ ],
+ "anims": {
+  "idle": {
+   "row": 0,
+   "frames": 6,
+   "fps": 8,
+   "loop": true
+  },
+  "move": {
+   "row": 1,
+   "frames": 6,
+   "fps": 10,
+   "loop": true
+  },
+  "attack": {
+   "row": 2,
+   "frames": 6,
+   "fps": 10,
+   "loop": false
+  },
+  "hurt": {
+   "row": 3,
+   "frames": 2,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "frames": 8,
+   "fps": 10,
+   "loop": false
+  }
+ },
+ "body": [
+  56,
+  50
+ ],
+ "feet_offset": 48,
+ "phases": [
+  1.0,
+  0.66,
+  0.33
+ ],
+ "speed": 30,
+ "behavior": {
+  "idle_time": 0.5,
+  "move_time": 0.9,
+  "recover": 0.55,
+  "invuln": 0.3,
+  "hurt_time": 0.2,
+  "tele": {
+   "slam": 0.85,
+   "doubleslam": 0.9,
+   "spit": 0.4,
+   "spread": 0.55,
+   "summon": 0.7,
+   "beam": 1.0
+  },
+  "jump_speed": 400.0,
+  "slam_wave_speed": 150.0,
+  "slam_wave_speed_p3": 190.0,
+  "slam_pause": 0.35,
+  "spit_speed": 170.0,
+  "spit_gap": 0.35,
+  "spread_speed": 140.0,
+  "spread_count": [
+   0,
+   0,
+   5,
+   7
+  ],
+  "minions_per_summon": 2,
+  "minion_cap": 3,
+  "beam_time": 1.4,
+  "beam_from": 68.0,
+  "beam_to": 4.0,
+  "beam_pellets": 5,
+  "beam_gap": 0.07,
+  "debris_every": 1.7,
+  "debris_warn": 0.7,
+  "debris_speed": 240.0,
+  "phase_shake": 6.0
+ },
+ "rage_sheet": "res://assets/sprites/bosses/slime_king_rage.png"
+}

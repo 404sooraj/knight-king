@@ -1,0 +1,23 @@
+{
+	"tracks": {
+		"adventure": {"path": "res://assets/music/time_for_adventure.mp3", "volume_db": -14.0},
+		"boss_1": {"path": "res://assets/music/boss_1.ogg", "volume_db": -9.0},
+		"boss_2": {"path": "res://assets/music/boss_2.ogg", "volume_db": -9.0},
+		"boss_3": {"path": "res://assets/music/boss_3.ogg", "volume_db": -9.0},
+		"boss_4": {"path": "res://assets/music/boss_4.ogg", "volume_db": -9.0},
+		"boss_5": {"path": "res://assets/music/boss_5.ogg", "volume_db": -9.0},
+		"boss_5_rage": {"path": "res://assets/music/boss_5_rage.ogg", "volume_db": -9.0}
+	},
+	"bosses": {
+		"mud_slime": "boss_1",
+		"pumpkin_brute": "boss_1",
+		"sand_wurm": "boss_2",
+		"frost_slime": "boss_3",
+		"jelly_knight": "boss_4",
+		"slime_king": "boss_5"
+	},
+	"phases": {
+		"slime_king": {"3": "boss_5_rage"}
+	},
+	"default": "adventure"
+}

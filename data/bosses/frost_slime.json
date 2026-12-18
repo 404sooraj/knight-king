@@ -1,0 +1,76 @@
+{
+ "id": "frost_slime",
+ "name": "FROST SLIME",
+ "max_hp": 16,
+ "scale": 1.0,
+ "sheet": "res://assets/sprites/bosses/frost_slime.png",
+ "frame": [
+  64,
+  64
+ ],
+ "anims": {
+  "idle": {
+   "row": 0,
+   "frames": 6,
+   "fps": 8,
+   "loop": true
+  },
+  "move": {
+   "row": 1,
+   "frames": 6,
+   "fps": 10,
+   "loop": true
+  },
+  "attack": {
+   "row": 2,
+   "frames": 6,
+   "fps": 10,
+   "loop": false
+  },
+  "hurt": {
+   "row": 3,
+   "frames": 2,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "frames": 8,
+   "fps": 10,
+   "loop": false
+  }
+ },
+ "body": [
+  36,
+  30
+ ],
+ "feet_offset": 32,
+ "phases": [
+  1.0,
+  0.5
+ ],
+ "speed": 55,
+ "behavior": {
+  "idle_time": 0.5,
+  "telegraph": 0.6,
+  "recover": 0.7,
+  "hurt_time": 0.2,
+  "invuln": 0.3,
+  "leap_time": 0.85,
+  "leap_max_dx": 200,
+  "shock_speed": 140,
+  "shock_count": 1,
+  "rain_warn": 0.7,
+  "rain_count": [
+   5,
+   8
+  ],
+  "rain_fall_gravity": 500,
+  "rain_height": 200,
+  "rain_spread": 150,
+  "breath_shards": 5,
+  "breath_speed": 95,
+  "breath_cone": 0.5,
+  "breath_range": 260
+ }
+}

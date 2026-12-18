@@ -1,0 +1,73 @@
+{
+ "id": "pumpkin_brute",
+ "name": "PUMPKIN BRUTE",
+ "max_hp": 14,
+ "scale": 1.0,
+ "sheet": "res://assets/sprites/bosses/pumpkin_brute.png",
+ "frame": [
+  64,
+  64
+ ],
+ "anims": {
+  "idle": {
+   "row": 0,
+   "frames": 6,
+   "fps": 8,
+   "loop": true
+  },
+  "move": {
+   "row": 1,
+   "frames": 6,
+   "fps": 10,
+   "loop": true
+  },
+  "attack": {
+   "row": 2,
+   "frames": 6,
+   "fps": 10,
+   "loop": false
+  },
+  "hurt": {
+   "row": 3,
+   "frames": 2,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "frames": 8,
+   "fps": 10,
+   "loop": false
+  }
+ },
+ "body": [
+  34,
+  40
+ ],
+ "feet_offset": 32,
+ "phases": [
+  1.0,
+  0.5
+ ],
+ "speed": 35,
+ "behavior": {
+  "idle_time": 0.5,
+  "move_time": 0.9,
+  "telegraph": 0.7,
+  "recover": 0.7,
+  "invuln": 0.3,
+  "hurt_time": 0.2,
+  "whip_range": 50,
+  "whip_reach": 60,
+  "whip_active": 0.25,
+  "lob_time": 0.6,
+  "lob_spread": 60,
+  "lob_speed": 170,
+  "lob_gravity": 500,
+  "fire_radius": 22,
+  "fire_time": 2.5,
+  "stomp_jump": 300,
+  "stomp_gap": 0.35,
+  "wave_speed": 130
+ }
+}
