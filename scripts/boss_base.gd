@@ -325,6 +325,8 @@ func _on_died() -> void:
 	sprite.play(&"death")
 	Fx.sfx("res://assets/sounds/explosion.wav", -8.0, 0.8)
 	Fx.burst(global_position + Vector2(0, -16), Color(0.55, 0.8, 0.1), 60, 160.0)
+	GameState.add_xp(80)
+	GameState.add_coins(50)
 	defeated.emit()
 	var tween := create_tween()
 	tween.tween_interval(1.0)

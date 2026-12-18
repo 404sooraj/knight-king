@@ -34,7 +34,6 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	activated = true
 	body.respawn_position = global_position + Vector2(0, -2)
-	body.hp = body.MAX_HP
 	Fx.sfx("res://assets/sounds/power_up.wav", -6.0)
 	Fx.burst(global_position + Vector2(0, -26), Color(1.0, 0.85, 0.3), 20, 80.0)
 	sprite.play("raise")

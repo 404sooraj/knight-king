@@ -10,6 +10,8 @@ var total_coins := 0
 var won := false
 
 var _hearts: Array[TextureRect] = []
+var _hearts_box: HBoxContainer
+var _lv_label: Label
 var _coin_label: Label
 var _toast: Label
 var _toast_tween: Tween
@@ -34,15 +36,9 @@ func _ready() -> void:
 	box.position = Vector2(16, 14)
 	box.add_theme_constant_override("separation", 6)
 	add_child(box)
+	_hearts_box = box
 	for i in 3:
-		var h := TextureRect.new()
-		h.texture = HEART
-		h.custom_minimum_size = Vector2(36, 36)
-		h.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		h.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		h.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		box.add_child(h)
-		_hearts.append(h)
+		_add_heart()
 
 	var icon := TextureRect.new()
 	var atlas := AtlasTexture.new()
@@ -71,6 +67,17 @@ func _ready() -> void:
 	_level_label.offset_top = 18
 	_level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_level_label)
+
+	_lv_label = _make_label(12)
+	_lv_label.anchor_left = 1.0
+	_lv_label.anchor_right = 1.0
+	_lv_label.offset_left = -360
+	_lv_label.offset_right = -16
+	_lv_label.offset_top = 48
+	_lv_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(_lv_label)
+	GameState.progress_changed.connect(_refresh_lv)
+	_refresh_lv()
 
 	_toast = _make_label(26)
 	_toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE)
@@ -134,6 +141,8 @@ func _ready() -> void:
 	var touch := preload("res://scripts/touch_controls.gd")
 	if touch.wanted():
 		_hint.visible = false
+		_level_label.offset_right = -96
+		_lv_label.offset_right = -96
 		add_child(touch.new())
 	_add_memorials()
 	GameState.flag_changed.connect(_on_flag)
@@ -168,6 +177,17 @@ func _add_memorials() -> void:
 
 
 
+func _add_heart() -> void:
+	var h := TextureRect.new()
+	h.texture = HEART
+	h.custom_minimum_size = Vector2(36, 36)
+	h.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	h.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	h.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_hearts_box.add_child(h)
+	_hearts.append(h)
+
+
 func _make_label(size: int) -> Label:
 	var l := Label.new()
 	l.add_theme_font_override("font", FONT)
@@ -183,10 +203,16 @@ func _make_label(size: int) -> Label:
 func _process(delta: float) -> void:
 	if _player == null or not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group("player")
+	if _player and _player.max_hp != _hearts.size():
+		while _hearts.size() < _player.max_hp:
+			_add_heart()
+		_last_hp = -1
 	if _player and _player.hp != _last_hp:
 		_last_hp = _player.hp
 		for i in _hearts.size():
 			_hearts[i].modulate = Color.WHITE if i < _last_hp else Color(0.15, 0.15, 0.2, 0.7)
+	if _lv_label.text.find(GameState.WEAPON_NAMES[GameState.weapon]) < 0:
+		_refresh_lv()
 	if _player and _player.has_double_jump and _ability.text == "":
 		_ability.text = "DOUBLE JUMP"
 
@@ -211,7 +237,9 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
 		_set_paused(not get_tree().paused)
 	elif get_tree().paused:
-		if Input.is_key_pressed(KEY_R):
+		if Input.is_key_pressed(KEY_C) and not has_node("CharacterMenu"):
+			_open_character()
+		elif Input.is_key_pressed(KEY_R):
 			GameState.restart_level()
 		elif Input.is_key_pressed(KEY_M):
 			GameState.go_menu()
@@ -220,11 +248,23 @@ func _process(delta: float) -> void:
 func _set_paused(on: bool) -> void:
 	get_tree().paused = on
 	_overlay.visible = on
-	_overlay_label.text = "PAUSED\n\nESC  RESUME\nR  RESTART LEVEL\nM  MAIN MENU"
+	_overlay_label.text = "PAUSED\n\nESC  RESUME\nC  CHARACTER / SHOP\nR  RESTART LEVEL\nM  MAIN MENU"
+
+
+func _refresh_lv() -> void:
+	var pts := "   +%d POINTS (PAUSE>C)" % GameState.stat_points if GameState.stat_points > 0 else ""
+	_lv_label.text = "LV %d  XP %d/%d%s\n%s   WALLET %d" % [GameState.level, GameState.xp, GameState.xp_needed(), pts, GameState.WEAPON_NAMES[GameState.weapon], GameState.wallet]
+
+
+func _open_character() -> void:
+	var m := CharacterMenu.open(self)
+	m.name = "CharacterMenu"
 
 
 func add_coin() -> void:
 	coins += 1
+	GameState.add_coins(1)
+	GameState.add_xp(1)
 	Fx.sfx("res://assets/sounds/coin.wav", -6.0)
 	_refresh_coins()
 

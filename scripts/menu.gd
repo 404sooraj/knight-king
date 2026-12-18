@@ -135,11 +135,13 @@ func _build_ui() -> void:
 	sel.pressed.connect(func():
 		_refresh_levels()
 		_show(_levels))
+	var chr := _button("CHARACTER / SHOP")
+	chr.pressed.connect(func(): CharacterMenu.open(self))
 	var ctl := _button("CONTROLS")
 	ctl.pressed.connect(func(): _show(_controls))
 	var quit := _button("QUIT")
 	quit.pressed.connect(func(): get_tree().quit())
-	for b in [play, sel, ctl, quit]:
+	for b in [play, sel, chr, ctl, quit]:
 		_center(_main, b)
 
 	# --- level select ---

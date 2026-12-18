@@ -33,7 +33,7 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	var hud := get_tree().get_first_node_in_group("hud")
 	if kind == "heart":
-		if body.hp >= body.MAX_HP:
+		if body.hp >= body.max_hp:
 			return  # keep it for when you need it
 		body.heal()
 		Fx.sfx("res://assets/sounds/power_up.wav", -8.0, 1.4)

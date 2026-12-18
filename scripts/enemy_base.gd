@@ -64,6 +64,7 @@ func _on_died() -> void:
 		hurtbox.set_active(false)
 	Fx.sfx("res://assets/sounds/explosion.wav", -8.0, 0.8 if is_boss else 1.5)
 	Fx.burst(global_position + Vector2(0, -8), Color(0.55, 0.8, 0.1), 60 if is_boss else 16, 160.0 if is_boss else 90.0)
+	GameState.add_xp(60 if is_boss else 5)
 	var fade := _play_death()
 	if is_boss:
 		defeated.emit()
