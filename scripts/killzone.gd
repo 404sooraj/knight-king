@@ -1,24 +1,8 @@
-extends Area2D
+class_name Killzone
+extends DamageZone
+## Pits / hazards. Thin alias of DamageZone, defaults to instakill. Kept for scene paths.
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-@onready var timer: Timer = $Timer
-
-
-func _on_body_entered(body: Node2D) -> void:
-	print("you died")
-	timer.start()
-	pass # Replace with function body.
-
-
-func _on_timer_timeout() -> void:
-	get_tree().reload_current_scene()
+func _init() -> void:
+	super()
+	instakill = true
