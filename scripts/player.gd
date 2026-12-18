@@ -51,6 +51,8 @@ var _pogo_grace := 0.0
 @onready var hitbox: Area2D = $Pivot/Hitbox
 @onready var pogo_box: Area2D = $PogoBox
 var _held: Node2D
+var _trail: Array = []   # [msec, position] samples while grounded (safe spots to return to)
+var _trail_t := 0.0
 var _shots: Array[PlayerShot] = []
 
 
@@ -78,7 +80,10 @@ func _ready() -> void:
 	_apply_weapon_visuals()
 	if GameState.warp_in:
 		GameState.warp_in = false
-		WarpFx.play_in(self)
+		call_deferred("_warp_in")
+	var glow := Torch.make_light(Color(1.0, 0.85, 0.6), 0.45, 90.0)
+	glow.position = Vector2(0, -10)
+	add_child(glow)
 	GameState.progress_changed.connect(_on_progress)
 	GameState.leveled_up.connect(_on_level_up)
 
@@ -116,6 +121,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
+	_record_trail(delta)
 	_attack_timer = maxf(_attack_timer - delta, 0.0)
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	_knock = maxf(_knock - delta, 0.0)
@@ -387,8 +393,46 @@ func hurt(from_position: Vector2) -> void:
 	velocity = Vector2(away * 150.0, -190.0)
 
 
+func _warp_in() -> void:
+	WarpFx.play_in(self)
+
+
+func _record_trail(delta: float) -> void:
+	_trail_t += delta
+	if _trail_t < 0.2 or not is_on_floor() or _invuln > 1.0:
+		return
+	_trail_t = 0.0
+	_trail.append([Time.get_ticks_msec(), global_position])
+	if _trail.size() > 12:
+		_trail.pop_front()
+
+
+## Last grounded spot from before the fall (about a second back), else the checkpoint.
+func _safe_spot() -> Vector2:
+	var now := Time.get_ticks_msec()
+	for i in range(_trail.size() - 1, -1, -1):
+		if now - int(_trail[i][0]) >= 900:
+			return _trail[i][1]
+	return respawn_position
+
+
+## Instakill hazards (pits) cost one heart and put you back where you were; the checkpoint is only
+## for when the last heart is gone.
 func die() -> void:
 	if dead:
+		return
+	if hp > 1:
+		hp -= 1
+		_end_pogo()
+		global_position = _safe_spot() + Vector2(0, -2)
+		velocity = Vector2.ZERO
+		_invuln = 2.0 + GameState.extra_invuln()
+		_knock = 0.0
+		$HurtSound.play()
+		var cam := get_node_or_null("Camera2D") as Camera2D
+		if cam:
+			cam.reset_smoothing()
+		Fx.burst(global_position + Vector2(0, -12), Color(0.8, 0.95, 1.0), 14, 80.0)
 		return
 	dead = true
 	_end_pogo()
@@ -414,7 +458,7 @@ func die() -> void:
 func _respawn() -> void:
 	global_position = respawn_position
 	velocity = Vector2.ZERO
-	hp = maxi(max_hp - 1, 1)   # dying costs a heart
+	hp = max_hp   # out of hearts: back at the checkpoint with a fresh set
 	dead = false
 	_invuln = 2.5 + GameState.extra_invuln()
 	_knock = 0.0
