@@ -12,6 +12,13 @@ var _down := {}      # button name -> pressed
 var _canvas: Control
 var _menu_box: VBoxContainer
 var _hud: Node
+# floating joystick (left half of the screen): X axis = move, pull down = pogo/crouch
+var _joy_finger := -1
+var _joy_origin := Vector2.ZERO
+var _joy_pos := Vector2.ZERO
+var _joy_idle := Vector2.ZERO
+var _joy_r := 80.0
+var _joy_state := {"ui_left": false, "ui_right": false, "ui_down": false}
 
 
 static func wanted() -> bool:
@@ -50,13 +57,16 @@ func _layout() -> void:
 	var m := r * 0.7
 	var by := s.y - m - r
 	_buttons = {
-		"left": {"action": "ui_left", "label": "<", "pos": Vector2(m + r, by), "r": r},
-		"right": {"action": "ui_right", "label": ">", "pos": Vector2(m + r * 3.4, by), "r": r},
 		"jump": {"action": "ui_accept", "label": "JUMP", "pos": Vector2(s.x - m - r * 1.3, s.y - m - r * 1.3), "r": r * 1.3},
 		"attack": {"action": "attack", "label": "HIT", "pos": Vector2(s.x - m - r * 4.0, s.y - m - r), "r": r},
-		"down": {"action": "ui_down", "label": "v", "pos": Vector2(s.x - m - r * 3.7, s.y - m - r * 3.0), "r": r * 0.7},
+		"swap": {"action": "swap", "label": "SWAP", "pos": Vector2(s.x - m - r * 4.0, s.y - m - r * 2.6), "r": r * 0.65},
 		"pause": {"action": "ui_cancel", "label": "II", "pos": Vector2(s.x - 56.0, 56.0), "r": 30.0},
 	}
+	_joy_r = r * 1.4
+	_joy_idle = Vector2(m + _joy_r + 10.0, by - 10.0)
+	if _joy_finger == -1:
+		_joy_origin = _joy_idle
+		_joy_pos = _joy_idle
 	_canvas.queue_redraw()
 
 
@@ -88,6 +98,7 @@ func _build_menu(won: bool) -> void:
 	else:
 		items = [
 			["RESUME", func(): _tap_action("ui_cancel")],
+			["CHARACTER", func(): _hud._open_character()],
 			["RESTART LEVEL", func(): GameState.restart_level()],
 			["MAIN MENU", func(): GameState.go_menu()],
 		]
@@ -133,11 +144,54 @@ func _input(e: InputEvent) -> void:
 		return
 	if e is InputEventScreenTouch:
 		if e.pressed:
-			_set_finger(e.index, _hit(e.position))
+			var b := _hit(e.position)
+			if b == "" and _joy_finger == -1 and e.position.x < _canvas.size.x * 0.5 and e.position.y > 90.0:
+				_joy_finger = e.index
+				_joy_origin = e.position
+				_joy_pos = e.position
+				_joy_update()
+			else:
+				_set_finger(e.index, b)
+		elif e.index == _joy_finger:
+			_joy_end()
 		else:
 			_set_finger(e.index, "")
 	elif e is InputEventScreenDrag:
-		_set_finger(e.index, _hit(e.position))
+		if e.index == _joy_finger:
+			_joy_pos = e.position
+			_joy_update()
+		else:
+			_set_finger(e.index, _hit(e.position))
+
+
+func _joy_update() -> void:
+	var d := _joy_pos - _joy_origin
+	if d.length() > _joy_r:
+		d = d.normalized() * _joy_r
+		_joy_pos = _joy_origin + d
+	var v := d / _joy_r
+	_joy_set("ui_left", -v.x if v.x < -0.25 else 0.0)
+	_joy_set("ui_right", v.x if v.x > 0.25 else 0.0)
+	_joy_set("ui_down", v.y if v.y > 0.6 else 0.0)
+	_canvas.queue_redraw()
+
+
+func _joy_set(action: String, strength: float) -> void:
+	if strength > 0.0:
+		Input.action_press(action, minf(strength * 1.4, 1.0))
+		_joy_state[action] = true
+	elif _joy_state[action]:
+		Input.action_release(action)
+		_joy_state[action] = false
+
+
+func _joy_end() -> void:
+	_joy_finger = -1
+	for a in _joy_state:
+		_joy_set(a, 0.0)
+	_joy_origin = _joy_idle
+	_joy_pos = _joy_idle
+	_canvas.queue_redraw()
 
 
 func _set_finger(idx: int, btn: String) -> void:
@@ -166,6 +220,7 @@ func _refresh(btn: String) -> void:
 
 
 func _release_all() -> void:
+	_joy_end()
 	for n in _down.keys():
 		if _down[n]:
 			Input.action_release(_buttons[n]["action"])
@@ -175,6 +230,11 @@ func _release_all() -> void:
 
 
 func _draw_buttons() -> void:
+	var active := _joy_finger != -1
+	_canvas.draw_circle(_joy_origin, _joy_r, Color(0.05, 0.08, 0.2, 0.3 if active else 0.2))
+	_canvas.draw_arc(_joy_origin, _joy_r, 0.0, TAU, 48, Color(1, 1, 1, 0.5 if active else 0.25), 4.0)
+	_canvas.draw_circle(_joy_pos, _joy_r * 0.42, Color(1, 1, 1, 0.55 if active else 0.28))
+	_canvas.draw_arc(_joy_pos, _joy_r * 0.42, 0.0, TAU, 32, Color(1, 1, 1, 0.8 if active else 0.4), 3.0)
 	for n in _buttons:
 		var b: Dictionary = _buttons[n]
 		var on: bool = _down.get(n, false)
