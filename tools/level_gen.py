@@ -348,7 +348,8 @@ limit_smoothed = true
 position_smoothing_enabled = true
 ''')
         o.append('[node name="Coins" type="Node" parent="."]\n')
-        for i, (x, y) in enumerate(self.coins):
+        # coins are rare: keep roughly 1 in 7 of the placed ones
+        for i, (x, y) in enumerate(self.coins[3::7]):
             o.append(f'[node name="Coin{i+1}" parent="Coins" instance=ExtResource("5_co")]\nposition = Vector2({x}, {y})\n')
         o.append('[node name="Pickups" type="Node" parent="."]\n')
         for i, (k, x, y) in enumerate(self.picks):

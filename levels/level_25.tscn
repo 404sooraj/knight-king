@@ -51,361 +51,55 @@ position_smoothing_enabled = true
 [node name="Coins" type="Node" parent="."]
 
 [node name="Coin1" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(24, 50)
-
-[node name="Coin2" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(56, 50)
-
-[node name="Coin3" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(88, 50)
-
-[node name="Coin4" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(136, 50)
 
-[node name="Coin5" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(172, 42)
-
-[node name="Coin6" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(208, 40)
-
-[node name="Coin7" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(244, 42)
-
-[node name="Coin8" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(280, 50)
-
-[node name="Coin9" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(312, 50)
-
-[node name="Coin10" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(344, 50)
-
-[node name="Coin11" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin2" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(376, 50)
 
-[node name="Coin12" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(408, 50)
-
-[node name="Coin13" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(432, 50)
-
-[node name="Coin14" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(440, 34)
-
-[node name="Coin15" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(448, 28)
-
-[node name="Coin16" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(456, 34)
-
-[node name="Coin17" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(464, 50)
-
-[node name="Coin18" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin3" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(488, 50)
 
-[node name="Coin19" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(520, 50)
-
-[node name="Coin20" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(552, 50)
-
-[node name="Coin21" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(584, 50)
-
-[node name="Coin22" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(616, 42)
-
-[node name="Coin23" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(648, 40)
-
-[node name="Coin24" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(680, 42)
-
-[node name="Coin25" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin4" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(712, 50)
 
-[node name="Coin26" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(744, 50)
-
-[node name="Coin27" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(776, 50)
-
-[node name="Coin28" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(808, 50)
-
-[node name="Coin29" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(848, 34)
-
-[node name="Coin30" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(880, 18)
-
-[node name="Coin31" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(920, 18)
-
-[node name="Coin32" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin5" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(952, 18)
 
-[node name="Coin33" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(984, 18)
-
-[node name="Coin34" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1032, 8)
-
-[node name="Coin35" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1056, 8)
-
-[node name="Coin36" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1080, 8)
-
-[node name="Coin37" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1128, 18)
-
-[node name="Coin38" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1160, 18)
-
-[node name="Coin39" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin6" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(1192, 18)
 
-[node name="Coin40" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1216, 18)
-
-[node name="Coin41" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1224, 2)
-
-[node name="Coin42" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1232, -4)
-
-[node name="Coin43" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1240, 2)
-
-[node name="Coin44" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1248, 18)
-
-[node name="Coin45" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1272, 18)
-
-[node name="Coin46" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin7" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(1304, 18)
 
-[node name="Coin47" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1336, 18)
-
-[node name="Coin48" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1368, 18)
-
-[node name="Coin49" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1312, -40)
-
-[node name="Coin50" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1328, -40)
-
-[node name="Coin51" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1344, -40)
-
-[node name="Coin52" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1432, 18)
-
-[node name="Coin53" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin8" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(1464, 18)
 
-[node name="Coin54" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1496, 18)
-
-[node name="Coin55" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1560, 18)
-
-[node name="Coin56" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1592, 18)
-
-[node name="Coin57" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1624, 18)
-
-[node name="Coin58" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1656, 18)
-
-[node name="Coin59" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1584, -16)
-
-[node name="Coin60" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin9" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(1600, -16)
 
-[node name="Coin61" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1632, -48)
-
-[node name="Coin62" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1648, -48)
-
-[node name="Coin63" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1696, 18)
-
-[node name="Coin64" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1704, 2)
-
-[node name="Coin65" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1712, -4)
-
-[node name="Coin66" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1720, 2)
-
-[node name="Coin67" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin10" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(1728, 18)
 
-[node name="Coin68" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1752, 18)
-
-[node name="Coin69" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1784, 18)
-
-[node name="Coin70" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1816, 18)
-
-[node name="Coin71" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1848, 18)
-
-[node name="Coin72" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1792, -40)
-
-[node name="Coin73" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1808, -40)
-
-[node name="Coin74" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin11" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(1824, -40)
 
-[node name="Coin75" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1912, 18)
-
-[node name="Coin76" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1944, 18)
-
-[node name="Coin77" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(1976, 18)
-
-[node name="Coin78" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2008, 18)
-
-[node name="Coin79" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2056, 8)
-
-[node name="Coin80" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2080, 8)
-
-[node name="Coin81" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin12" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(2104, 8)
 
-[node name="Coin82" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2168, 18)
-
-[node name="Coin83" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2200, 18)
-
-[node name="Coin84" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2232, 18)
-
-[node name="Coin85" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2264, 18)
-
-[node name="Coin86" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2304, 18)
-
-[node name="Coin87" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2312, 2)
-
-[node name="Coin88" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin13" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(2320, -4)
 
-[node name="Coin89" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2328, 2)
-
-[node name="Coin90" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2336, 18)
-
-[node name="Coin91" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2360, 18)
-
-[node name="Coin92" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2392, 18)
-
-[node name="Coin93" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2424, 18)
-
-[node name="Coin94" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2456, 18)
-
-[node name="Coin95" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin14" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(2400, -40)
 
-[node name="Coin96" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2416, -40)
-
-[node name="Coin97" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2432, -40)
-
-[node name="Coin98" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2520, 18)
-
-[node name="Coin99" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2552, 18)
-
-[node name="Coin100" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2584, 18)
-
-[node name="Coin101" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2624, 34)
-
-[node name="Coin102" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin15" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(2656, 50)
 
-[node name="Coin103" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2696, 50)
-
-[node name="Coin104" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2728, 50)
-
-[node name="Coin105" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2760, 50)
-
-[node name="Coin106" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2784, 50)
-
-[node name="Coin107" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2796, 30)
-
-[node name="Coin108" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2808, 24)
-
-[node name="Coin109" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin16" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(2820, 30)
 
-[node name="Coin110" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2832, 50)
-
-[node name="Coin111" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2872, 50)
-
-[node name="Coin112" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2920, 50)
-
-[node name="Coin113" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(2968, 50)
-
-[node name="Coin114" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(3016, 50)
-
-[node name="Coin115" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(3064, 50)
-
-[node name="Coin116" parent="Coins" instance=ExtResource("5_co")]
+[node name="Coin17" parent="Coins" instance=ExtResource("5_co")]
 position = Vector2(3112, 50)
-
-[node name="Coin117" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(3160, 50)
-
-[node name="Coin118" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(3208, 50)
-
-[node name="Coin119" parent="Coins" instance=ExtResource("5_co")]
-position = Vector2(3256, 50)
 
 [node name="Pickups" type="Node" parent="."]
 
