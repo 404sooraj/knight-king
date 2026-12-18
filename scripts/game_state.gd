@@ -78,6 +78,7 @@ var pending_cutscene := ""
 
 var _fade: ColorRect
 var _changing := false
+var _warping := false
 
 
 func _ready() -> void:
@@ -113,10 +114,17 @@ func next_level() -> void:
 		go_menu()
 		return
 	var pl := get_tree().get_first_node_in_group("player") as Node2D
-	if pl != null and not _changing:
+	if _warping or _changing:
+		return
+	if pl != null:
+		_warping = true
 		get_tree().paused = false
 		await WarpFx.play_out(pl)
 		warp_in = true
+		current_level = clampi(current_level + 1, 1, LEVEL_COUNT)
+		change_scene(level_path(current_level), 0.12, 0.12)
+		_warping = false
+		return
 	start_level(current_level + 1)
 
 
@@ -124,19 +132,19 @@ func go_menu() -> void:
 	change_scene(MENU_SCENE)
 
 
-func change_scene(path: String) -> void:
+func change_scene(path: String, fade_out := 0.25, fade_in := 0.3) -> void:
 	if _changing:
 		return
 	_changing = true
 	var t := create_tween()
-	t.tween_property(_fade, "modulate:a", 1.0, 0.25)
+	t.tween_property(_fade, "modulate:a", 1.0, fade_out)
 	await t.finished
 	get_tree().paused = false
 	get_tree().change_scene_to_file(path)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var t2 := create_tween()
-	t2.tween_property(_fade, "modulate:a", 0.0, 0.3)
+	t2.tween_property(_fade, "modulate:a", 0.0, fade_in)
 	_changing = false
 
 

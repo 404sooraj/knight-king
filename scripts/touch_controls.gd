@@ -80,7 +80,7 @@ func _process(_delta: float) -> void:
 		_canvas.visible = show_pad
 		if not show_pad:
 			_release_all()
-	var want_menu := (paused or won) and not talking
+	var want_menu := paused and not talking and not won
 	if want_menu and not _menu_box.visible:
 		_build_menu(won)
 	_menu_box.visible = want_menu

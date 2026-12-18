@@ -224,13 +224,7 @@ func _process(delta: float) -> void:
 		_boss_bar.visible = false
 
 	if won:
-		_win_time += delta
-		if _win_time > 0.8:
-			if Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_text_submit"):
-				GameState.next_level()
-			elif Input.is_action_just_pressed("ui_cancel"):
-				GameState.go_menu()
-		return
+		return   # door transition in progress
 
 	if Dialogue.active:
 		return
@@ -295,8 +289,4 @@ func _show_win_overlay() -> void:
 	_win_time = 0.0
 	if GameState.complete_level(coins, total_coins):
 		return   # the ending cutscene took over
-	_overlay.visible = true
-	if GameState.current_level >= GameState.LEVEL_COUNT:
-		_overlay_label.text = "YOU WIN!\nTHE SLIME KING IS DEFEATED\n\nCOINS THIS LEVEL  %d / %d\nTOTAL COINS  %d\n\nSPACE  MAIN MENU" % [coins, total_coins, GameState.total_best_coins()]
-	else:
-		_overlay_label.text = "LEVEL %d COMPLETE!\n\nCOINS  %d / %d\n\nSPACE  NEXT LEVEL\nESC  MAIN MENU" % [GameState.current_level, coins, total_coins]
+	GameState.next_level()   # no result screen: the door beams you straight into the next level

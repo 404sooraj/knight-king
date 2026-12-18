@@ -5,24 +5,34 @@ extends Area2D
 
 var activated := false
 var locked := false
+var _door: Node2D
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
 func _ready() -> void:
 	sprite.play("inactive")
+	add_to_group("checkpoint")
 	if is_goal:
 		add_to_group("goal")
+		sprite.hide()
+		_door = preload("res://scripts/door.gd").new()
+		add_child(_door)
 
 
 func lock() -> void:
 	locked = true
-	modulate = Color(0.5, 0.5, 0.6, 0.8)
+	if _door:
+		_door.open = false
+	else:
+		modulate = Color(0.5, 0.5, 0.6, 0.8)
 
 
 func unlock() -> void:
 	locked = false
 	modulate = Color.WHITE
+	if _door:
+		_door.open = true
 	Fx.burst(global_position + Vector2(0, -20), Color(1.0, 0.85, 0.3), 24, 90.0)
 	# re-test in case the player is already standing here
 	for body in get_overlapping_bodies():
