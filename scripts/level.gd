@@ -16,11 +16,19 @@ var _dim: CanvasModulate
 
 func _ready() -> void:
 	GameState.current_level = level_number
-	RenderingServer.set_default_clear_color(sky_color)
+	RenderingServer.set_default_clear_color(GameState.sky_for(level_number, sky_color))
+	var tint := CanvasModulate.new()
+	tint.name = "TimeTint"
+	tint.color = GameState.TIME_TINT[GameState.time_of_day(level_number)]
+	add_child(tint)
 	var hud := get_tree().get_first_node_in_group("hud")
 	if hud:
 		hud.call_deferred("toast", "LEVEL %d  %s" % [level_number, level_title])
 	_setup_grief()
+	Weather.attach(self, level_number)
+	var tm := get_node_or_null("TileMap") as TileMap
+	if tm:
+		Critter.scatter(self, tm, GameState.act_of(level_number))
 	set_physics_process(false)
 	if has_boss:
 		for goal in get_tree().get_nodes_in_group("goal"):
