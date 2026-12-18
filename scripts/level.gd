@@ -29,6 +29,7 @@ func _ready() -> void:
 	var tm := get_node_or_null("TileMap") as TileMap
 	if tm:
 		Critter.scatter(self, tm, GameState.act_of(level_number))
+		call_deferred("_add_fires", tm)
 	set_physics_process(false)
 	if has_boss:
 		for goal in get_tree().get_nodes_in_group("goal"):
@@ -89,6 +90,10 @@ func _unlock_goals() -> void:
 
 
 ## Grief atmosphere: dim the world and slow the music once Bram / Pip have died.
+func _add_fires(tm: TileMap) -> void:
+	Torch.scatter(self, tm, level_number)
+
+
 func _setup_grief() -> void:
 	_dim = CanvasModulate.new()
 	add_child(_dim)
