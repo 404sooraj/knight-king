@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/story_trigger.gd" id="1_st"]
+
+[sub_resource type="RectangleShape2D" id="Shape_st"]
+size = Vector2(56, 48)
+
+[node name="StoryTrigger" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_st")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("Shape_st")

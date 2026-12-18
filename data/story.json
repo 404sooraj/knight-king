@@ -1,0 +1,2096 @@
+{
+ "speakers": {
+  "narrator": {
+   "name": "",
+   "color": "#cfd3e6"
+  },
+  "rowan": {
+   "name": "ROWAN",
+   "portrait": "res://assets/sprites/portraits/rowan.png",
+   "color": "#ffd84a"
+  },
+  "elara": {
+   "name": "QUEEN ELARA",
+   "portrait": "res://assets/sprites/portraits/elara.png",
+   "color": "#c8a2ff"
+  },
+  "bram": {
+   "name": "BRAM",
+   "portrait": "res://assets/sprites/portraits/bram.png",
+   "color": "#e0884a"
+  },
+  "mirabel": {
+   "name": "MIRABEL",
+   "portrait": "res://assets/sprites/portraits/mirabel.png",
+   "color": "#6ee0c8"
+  },
+  "pip": {
+   "name": "PIP",
+   "portrait": "res://assets/sprites/portraits/pip.png",
+   "color": "#ff6b6b"
+  },
+  "glorp": {
+   "name": "GLORP",
+   "portrait": "res://assets/sprites/portraits/glorp.png",
+   "color": "#7ddc5a"
+  },
+  "mud_slime": {
+   "name": "MUD SLIME",
+   "color": "#a0703a"
+  },
+  "sand_wurm": {
+   "name": "SAND WURM",
+   "color": "#e0c070"
+  },
+  "pumpkin_brute": {
+   "name": "PUMPKIN BRUTE",
+   "color": "#ff8a1e"
+  },
+  "frost_slime": {
+   "name": "FROST SLIME",
+   "color": "#8fd8ff"
+  },
+  "jelly_knight": {
+   "name": "JELLY KNIGHT",
+   "color": "#c070e0"
+  },
+  "slime_king": {
+   "name": "SLIME KING",
+   "color": "#4fe05a"
+  }
+ },
+ "npc_placement": {
+  "L1_elara": 1,
+  "L2_bram": 2,
+  "L3_bram": 3,
+  "L4_bram": 4,
+  "L5_bram": 5,
+  "L6_bram": 6,
+  "L6_mirabel": 6,
+  "L7_bram": 7,
+  "L7_mirabel": 7,
+  "L8_bram": 8,
+  "L8_mirabel": 8,
+  "L9_bram": 9,
+  "L9_mirabel": 9,
+  "L10_bram": 10,
+  "L11_bram": 11,
+  "L11_pip": 11,
+  "L12_bram": 12,
+  "L12_pip": 12,
+  "L13_bram": 13,
+  "L13_pip": 13,
+  "L14_bram": 14,
+  "L14_pip": 14,
+  "L15_pip": 15,
+  "L16_pip": 16,
+  "L17_mirabel": 17,
+  "L17_pip": 17,
+  "L18_elara": 18,
+  "L18_mirabel": 18,
+  "L18_pip": 18,
+  "L19_mirabel": 19,
+  "L19_pip": 19,
+  "L21_pip": 21,
+  "L22_pip": 22,
+  "L23_pip": 23,
+  "L24_pip": 24,
+  "L25_pip": 25,
+  "L26_glorp": 26,
+  "L27_glorp": 27,
+  "L28_glorp": 28,
+  "L29_glorp": 29
+ },
+ "dialogues": {
+  "L1_start": [
+   {
+    "who": "rowan",
+    "text": "Ow. My head. The world is in pieces. Right."
+   },
+   {
+    "who": "rowan",
+    "text": "Squire Rowan, reporting for being alive. Sword: borrowed. Plan: none."
+   }
+  ],
+  "L1_elara": [
+   {
+    "who": "elara",
+    "text": "Rowan. You live. Thank the dawn. Come closer, child."
+   },
+   {
+    "who": "rowan",
+    "text": "Your Majesty! The tower, the crown... everything is gone!"
+   },
+   {
+    "who": "elara",
+    "text": "Glorp took it. The Slime King climbed my tower in a single night."
+   },
+   {
+    "who": "elara",
+    "text": "Go to the Slime Keep. Bring the Dawn Crown home."
+   },
+   {
+    "who": "rowan",
+    "text": "Me? I polish armour. I carry buckets. I hid in the laundry!"
+   },
+   {
+    "who": "elara",
+    "text": "You hid, and you lived. That is a kind of courage too."
+   },
+   {
+    "who": "elara",
+    "text": "There are things I have not told you. Ask me when the crown is home."
+   },
+   {
+    "who": "elara",
+    "text": "Take this shard. If I cannot reach you, it may. Now go. Quickly."
+   },
+   {
+    "who": "rowan",
+    "text": "Majesty? The light is wrapping around you. Majesty!"
+   }
+  ],
+  "L1_end": [
+   {
+    "who": "rowan",
+    "text": "Her light folded into crystal. She was still breathing. I'm sure of it."
+   },
+   {
+    "who": "rowan",
+    "text": "One meadow done. Twenty-nine to go. Wonderful."
+   }
+  ],
+  "L2_start": [
+   {
+    "who": "rowan",
+    "text": "A river crossing. And a boat sitting in the dirt."
+   },
+   {
+    "who": "rowan",
+    "text": "A very grumpy man is shouting at it."
+   }
+  ],
+  "L2_bram": [
+   {
+    "who": "bram",
+    "text": "Halt! Toll is one gold coin. Pay up or turn back."
+   },
+   {
+    "who": "rowan",
+    "text": "You're a ferryman. There is no water here."
+   },
+   {
+    "who": "bram",
+    "text": "The sea went black. My boat is firewood. The toll stays."
+   },
+   {
+    "who": "rowan",
+    "text": "I'm going to the Slime Keep. I'll pay you when I'm back."
+   },
+   {
+    "who": "bram",
+    "text": "The Keep? You? You couldn't carry a sandwich up a hill."
+   },
+   {
+    "who": "rowan",
+    "text": "I carried the Queen's armour up three flights. Twice."
+   },
+   {
+    "who": "bram",
+    "text": "...Hmph. Fine. I'm coming. Don't talk to me."
+   },
+   {
+    "who": "bram",
+    "text": "Name's Bram. This lantern has lit ferries home for thirty years."
+   }
+  ],
+  "L2_end": [
+   {
+    "who": "bram",
+    "text": "Still alive, squire. Surprising. Keep walking."
+   },
+   {
+    "who": "rowan",
+    "text": "Are you smiling?"
+   },
+   {
+    "who": "bram",
+    "text": "Indigestion."
+   }
+  ],
+  "L3_start": [
+   {
+    "who": "rowan",
+    "text": "Slimes. Everywhere. Bouncy little menaces."
+   }
+  ],
+  "L3_bram": [
+   {
+    "who": "bram",
+    "text": "Slash them, kid. Hop on their heads. Mostly jelly and bad manners."
+   },
+   {
+    "who": "rowan",
+    "text": "That's your whole combat advice?"
+   },
+   {
+    "who": "bram",
+    "text": "Thirty years ferrying drunks. It works."
+   }
+  ],
+  "L3_end": [
+   {
+    "who": "rowan",
+    "text": "I hit something and it went 'boing'. I like this job."
+   }
+  ],
+  "L4_start": [
+   {
+    "who": "rowan",
+    "text": "Why is this hill so steep? Who designed this hill?"
+   }
+  ],
+  "L4_bram": [
+   {
+    "who": "bram",
+    "text": "Odd. Slimes used to loaf in the sun. Now they bounce at everything."
+   },
+   {
+    "who": "rowan",
+    "text": "They look scared."
+   },
+   {
+    "who": "bram",
+    "text": "Scared things bite hardest. Mind yourself."
+   }
+  ],
+  "L4_end": [
+   {
+    "who": "rowan",
+    "text": "The ground is rumbling ahead. Like it's clearing its throat."
+   }
+  ],
+  "L5_start": [
+   {
+    "who": "rowan",
+    "text": "That mound of mud is looking at me. Mud shouldn't look."
+   }
+  ],
+  "L5_bram": [
+   {
+    "who": "bram",
+    "text": "Big one. See that red glow in its belly?"
+   },
+   {
+    "who": "rowan",
+    "text": "Like the Queen's crown light?"
+   },
+   {
+    "who": "bram",
+    "text": "Like trouble. Go on. I'll heckle from here."
+   }
+  ],
+  "boss_mud_slime_intro": [
+   {
+    "who": "mud_slime",
+    "text": "GLLLUUURRRG!"
+   },
+   {
+    "who": "rowan",
+    "text": "It's the size of a barn! And somehow muddier!"
+   }
+  ],
+  "boss_mud_slime_defeated": [
+   {
+    "who": "mud_slime",
+    "text": "...glub... free..."
+   },
+   {
+    "who": "rowan",
+    "text": "Did it just say 'free'? Slimes don't talk."
+   }
+  ],
+  "L5_end": [
+   {
+    "who": "rowan",
+    "text": "A red shard melted out of it. Crown light, Bram. I'd swear it."
+   },
+   {
+    "who": "bram",
+    "text": "Sand next. I hate sand. It gets in the lantern."
+   }
+  ],
+  "L6_start": [
+   {
+    "who": "rowan",
+    "text": "Sand. It's in my boots. It's in my armour. It's in my sandwich."
+   }
+  ],
+  "L6_bram": [
+   {
+    "who": "bram",
+    "text": "Told you. Sand. Mud at least stays put."
+   },
+   {
+    "who": "rowan",
+    "text": "Someone is sitting on that dune."
+   },
+   {
+    "who": "bram",
+    "text": "Don't engage. Could be a hermit. Could be mad."
+   }
+  ],
+  "L6_mirabel": [
+   {
+    "who": "mirabel",
+    "text": "Ah. The squire with the borrowed sword."
+   },
+   {
+    "who": "rowan",
+    "text": "How do you know that? Who are you?"
+   },
+   {
+    "who": "mirabel",
+    "text": "Mirabel. Sage. Hermit. Both, and neither."
+   },
+   {
+    "who": "mirabel",
+    "text": "A riddle for the road: what can you break without touching it?"
+   },
+   {
+    "who": "rowan",
+    "text": "A... promise?"
+   },
+   {
+    "who": "mirabel",
+    "text": "Hm. A squire who thinks. How rare."
+   }
+  ],
+  "L6_end": [
+   {
+    "who": "rowan",
+    "text": "Riddles. Great. Bram, did you get that?"
+   },
+   {
+    "who": "bram",
+    "text": "I got a headache."
+   }
+  ],
+  "L7_start": [],
+  "L7_bram": [
+   {
+    "who": "bram",
+    "text": "That sage is odd. Odd gets people killed."
+   },
+   {
+    "who": "rowan",
+    "text": "Odd also gave us water."
+   },
+   {
+    "who": "bram",
+    "text": "...Fair."
+   }
+  ],
+  "L7_mirabel": [
+   {
+    "who": "mirabel",
+    "text": "Second riddle: what gets wetter the more it dries?"
+   },
+   {
+    "who": "rowan",
+    "text": "A towel!"
+   },
+   {
+    "who": "mirabel",
+    "text": "Yes. You are less foolish than your boots."
+   },
+   {
+    "who": "mirabel",
+    "text": "Remember this: the slimes flee the crown's light. Not you."
+   }
+  ],
+  "L7_end": [
+   {
+    "who": "rowan",
+    "text": "'They flee the crown's light.' Every word of that is wrong."
+   }
+  ],
+  "L8_start": [
+   {
+    "who": "rowan",
+    "text": "A pale tree on a ridge of sand, with glowing fruit. Of course."
+   }
+  ],
+  "L8_mirabel": [
+   {
+    "who": "mirabel",
+    "text": "Skyfruit. It grows only where the wind has forgotten to blow."
+   },
+   {
+    "who": "rowan",
+    "text": "It smells like lemon clouds."
+   },
+   {
+    "who": "mirabel",
+    "text": "Eat. It will teach your feet to ask the air for a second step."
+   },
+   {
+    "who": "rowan",
+    "text": "I feel light. I feel... whoa, I'm FLOATING!",
+    "event": "skyfruit"
+   },
+   {
+    "who": "mirabel",
+    "text": "Jumping twice, not floating. Please do not tell the sheep."
+   }
+  ],
+  "L8_bram": [
+   {
+    "who": "bram",
+    "text": "Eating glowing fruit from a stranger. Brilliant. Real brilliant."
+   },
+   {
+    "who": "rowan",
+    "text": "It's good! Want one?"
+   },
+   {
+    "who": "bram",
+    "text": "Keep it. My feet stay where gravity put them."
+   }
+  ],
+  "L8_end": [
+   {
+    "who": "rowan",
+    "text": "Twice! I jumped TWICE!"
+   },
+   {
+    "who": "bram",
+    "text": "Don't gloat. You'll fall off something."
+   }
+  ],
+  "L9_start": [
+   {
+    "who": "rowan",
+    "text": "Quiet here. The slimes keep running when I get close."
+   }
+  ],
+  "L9_bram": [
+   {
+    "who": "bram",
+    "text": "Sand slimes burying themselves. Never seen that in my life."
+   },
+   {
+    "who": "rowan",
+    "text": "They're afraid of something behind us."
+   },
+   {
+    "who": "bram",
+    "text": "Or ahead."
+   }
+  ],
+  "L9_mirabel": [
+   {
+    "who": "mirabel",
+    "text": "You noticed. The wurm ahead was once a gentle sand slime."
+   },
+   {
+    "who": "mirabel",
+    "text": "Something twists them. The crown shines. Ask what that light costs."
+   },
+   {
+    "who": "rowan",
+    "text": "Costs? It's a crown."
+   },
+   {
+    "who": "mirabel",
+    "text": "Everything costs, squire. Even the dawn."
+   }
+  ],
+  "L9_end": [
+   {
+    "who": "rowan",
+    "text": "A crown that costs. I don't like where this is going."
+   }
+  ],
+  "L10_start": [
+   {
+    "who": "rowan",
+    "text": "The dunes are rippling. Something very long is under there."
+   }
+  ],
+  "L10_bram": [
+   {
+    "who": "bram",
+    "text": "Wurm. Big as a barge. Aim for the end that bites."
+   },
+   {
+    "who": "rowan",
+    "text": "That's the whole plan?"
+   },
+   {
+    "who": "bram",
+    "text": "Never claimed it was a good one."
+   }
+  ],
+  "boss_sand_wurm_intro": [
+   {
+    "who": "sand_wurm",
+    "text": "SSSHHHRRRRR!"
+   },
+   {
+    "who": "rowan",
+    "text": "Bram says aim for the biting end!"
+   }
+  ],
+  "boss_sand_wurm_defeated": [
+   {
+    "who": "sand_wurm",
+    "text": "...sss... sorry..."
+   },
+   {
+    "who": "rowan",
+    "text": "It said sorry. They keep saying things. Mirabel was right."
+   }
+  ],
+  "L10_end": [
+   {
+    "who": "mirabel",
+    "text": "Walk on, squire. I will meet you where the sea turns to glass."
+   },
+   {
+    "who": "bram",
+    "text": "Act two done. Boots full of sand, heart full of dread. Typical."
+   }
+  ],
+  "L11_start": [
+   {
+    "who": "rowan",
+    "text": "Autumn already? These leaves are red as the glow in the slimes."
+   }
+  ],
+  "L11_pip": [
+   {
+    "who": "pip",
+    "text": "AH! Don't hit me! I'm friendly! Pip! Scout! Scouting is mostly running away early."
+   },
+   {
+    "who": "rowan",
+    "text": "I'm Rowan. Squire. Why are you shaking?"
+   },
+   {
+    "who": "pip",
+    "text": "Habit. I scouted for the Queen. Then the tower fell. Then there was just me."
+   },
+   {
+    "who": "pip",
+    "text": "I've been running since. This is my first stop."
+   },
+   {
+    "who": "rowan",
+    "text": "Come with us. We could use a scout."
+   },
+   {
+    "who": "pip",
+    "text": "Really? Us? Together? Yes. Obviously. I was about to offer. Totally."
+   },
+   {
+    "who": "bram",
+    "text": "Another stray. Wonderful."
+   }
+  ],
+  "L11_bram": [
+   {
+    "who": "bram",
+    "text": "Bring a spare cap. The boy will lose that one."
+   },
+   {
+    "who": "rowan",
+    "text": "He's nervous."
+   },
+   {
+    "who": "bram",
+    "text": "Everyone's nervous. He's just loud about it."
+   }
+  ],
+  "L11_end": [
+   {
+    "who": "pip",
+    "text": "I did SO good. I only screamed twice."
+   },
+   {
+    "who": "rowan",
+    "text": "Three times."
+   },
+   {
+    "who": "pip",
+    "text": "Two and a half."
+   }
+  ],
+  "L12_start": [],
+  "L12_pip": [
+   {
+    "who": "pip",
+    "text": "Fun fact! Pumpkins scream if you tickle them. I think. Someone told me."
+   },
+   {
+    "who": "rowan",
+    "text": "Who?"
+   },
+   {
+    "who": "pip",
+    "text": "A pumpkin."
+   }
+  ],
+  "L12_bram": [
+   {
+    "who": "bram",
+    "text": "That boy talks more than the tide. Could use less."
+   },
+   {
+    "who": "rowan",
+    "text": "You like him."
+   },
+   {
+    "who": "bram",
+    "text": "I do not."
+   }
+  ],
+  "L12_end": [
+   {
+    "who": "pip",
+    "text": "I found a shortcut! It was a cliff. Sorry about the cliff."
+   }
+  ],
+  "L13_start": [
+   {
+    "who": "rowan",
+    "text": "The wood is heavy with dusk. Stay close, both of you."
+   }
+  ],
+  "L13_pip": [
+   {
+    "who": "pip",
+    "text": "Is it just me, or are the trees listening?"
+   },
+   {
+    "who": "rowan",
+    "text": "Just you."
+   },
+   {
+    "who": "pip",
+    "text": "That's what the trees want you to think."
+   },
+   {
+    "who": "pip",
+    "text": "Bram's been so quiet. Did I do something?"
+   },
+   {
+    "who": "rowan",
+    "text": "No. Ferryman sad. The sea was his whole life."
+   }
+  ],
+  "L13_bram": [
+   {
+    "who": "bram",
+    "text": "Thirty years I carried folk across that sea. Now it's black."
+   },
+   {
+    "who": "bram",
+    "text": "Don't tell the scout I said so. He'd hug me."
+   }
+  ],
+  "L13_end": [
+   {
+    "who": "bram",
+    "text": "Look after the lad, Rowan. He has more spine than he thinks."
+   }
+  ],
+  "L14_start": [
+   {
+    "who": "rowan",
+    "text": "An old rope bridge. It's the only way to the grove."
+   }
+  ],
+  "L14_pip": [
+   {
+    "who": "pip",
+    "text": "Slimes behind us! Hundreds! Red eyes, the whole sky of them!"
+   },
+   {
+    "who": "pip",
+    "text": "Rowan, Bram's got that look. He's going to do something brave."
+   }
+  ],
+  "L14_bram": [
+   {
+    "who": "bram",
+    "text": "Listen, both of you. You cross. I cut the ropes behind you."
+   },
+   {
+    "who": "rowan",
+    "text": "No. We fight them together. You can't stay!"
+   },
+   {
+    "who": "bram",
+    "text": "Thirty years I carried folk across water. Let me carry you across this."
+   },
+   {
+    "who": "pip",
+    "text": "Bram, please. Come with us."
+   },
+   {
+    "who": "bram",
+    "text": "You're getting weepy, scout. It's unbecoming."
+   },
+   {
+    "who": "bram",
+    "text": "Take the lantern, kid. A ferryman's light gets folk home. Keep it lit."
+   },
+   {
+    "who": "rowan",
+    "text": "Bram..."
+   },
+   {
+    "who": "bram",
+    "text": "You're no sandwich carrier. You're a knight. Go!"
+   },
+   {
+    "who": "bram",
+    "text": "Carry on, Rowan.",
+    "event": "bram_dies"
+   }
+  ],
+  "L14_end": [
+   {
+    "who": "pip",
+    "text": "He called you Rowan. Not squire. Not kid."
+   },
+   {
+    "who": "rowan",
+    "text": "First time."
+   },
+   {
+    "who": "rowan",
+    "text": "I'll keep it lit, Bram. I promise."
+   }
+  ],
+  "L15_start": [
+   {
+    "who": "pip",
+    "text": "I won't talk. If you don't want me to."
+   },
+   {
+    "who": "rowan",
+    "text": "Talk. Please."
+   },
+   {
+    "who": "pip",
+    "text": "...The pumpkins were nicer yesterday."
+   }
+  ],
+  "L15_pip": [
+   {
+    "who": "pip",
+    "text": "I'll be braver. For him. Maybe a bit quieter."
+   },
+   {
+    "who": "rowan",
+    "text": "Don't be quieter. He liked the noise. He'd never say."
+   }
+  ],
+  "boss_pumpkin_brute_intro": [
+   {
+    "who": "pumpkin_brute",
+    "text": "HRRAAAGH!"
+   },
+   {
+    "who": "rowan",
+    "text": "You're standing between me and a ferryman's lantern. Move."
+   }
+  ],
+  "boss_pumpkin_brute_defeated": [
+   {
+    "who": "pumpkin_brute",
+    "text": "...hurr... light..."
+   },
+   {
+    "who": "rowan",
+    "text": "They all say it. Light. Why do they all say light?"
+   }
+  ],
+  "L15_end": [
+   {
+    "who": "pip",
+    "text": "Next is the Frozen Bay. I hate cold. Have I said I hate cold?"
+   },
+   {
+    "who": "rowan",
+    "text": "I'll lend you my scarf."
+   },
+   {
+    "who": "pip",
+    "text": "You don't have a scarf."
+   },
+   {
+    "who": "rowan",
+    "text": "I'll find one."
+   }
+  ],
+  "L16_start": [
+   {
+    "who": "rowan",
+    "text": "The bay is frozen black. The sea stopped mid-wave."
+   },
+   {
+    "who": "rowan",
+    "text": "Bram would hate this. Nothing to float on."
+   }
+  ],
+  "L16_pip": [
+   {
+    "who": "pip",
+    "text": "You've gone quiet since the wood."
+   },
+   {
+    "who": "rowan",
+    "text": "I'm fine."
+   },
+   {
+    "who": "pip",
+    "text": "You hold that lantern like a heartbeat."
+   },
+   {
+    "who": "rowan",
+    "text": "...Yeah."
+   },
+   {
+    "who": "pip",
+    "text": "I'm here. If you won't talk, I'll talk enough for both."
+   },
+   {
+    "who": "rowan",
+    "text": "That sounds like a threat."
+   },
+   {
+    "who": "pip",
+    "text": "It's a promise."
+   }
+  ],
+  "L16_end": [
+   {
+    "who": "pip",
+    "text": "I made a tiny fire to warm us up!"
+   },
+   {
+    "who": "rowan",
+    "text": "That's my lantern."
+   },
+   {
+    "who": "pip",
+    "text": "Multi-purpose!"
+   }
+  ],
+  "L17_start": [
+   {
+    "who": "rowan",
+    "text": "Waves frozen like glass hands. Something blue glows ahead."
+   }
+  ],
+  "L17_mirabel": [
+   {
+    "who": "mirabel",
+    "text": "At last. I said I'd find you where the sea turns to glass."
+   },
+   {
+    "who": "mirabel",
+    "text": "The crown does not still the sea, squire. It drinks the Slime Bog."
+   },
+   {
+    "who": "mirabel",
+    "text": "A lake, then a marsh, then a puddle. Drop by drop, for three hundred years."
+   },
+   {
+    "who": "rowan",
+    "text": "Who would do that?"
+   },
+   {
+    "who": "mirabel",
+    "text": "A line of queens who loved calm more than fairness."
+   }
+  ],
+  "L17_pip": [
+   {
+    "who": "pip",
+    "text": "The slimes had a home. A bog. And we drank it dry."
+   },
+   {
+    "who": "rowan",
+    "text": "We didn't. But we lived off it."
+   },
+   {
+    "who": "pip",
+    "text": "...Same thing. Almost."
+   }
+  ],
+  "L17_end": [
+   {
+    "who": "rowan",
+    "text": "They aren't invaders. They're refugees."
+   }
+  ],
+  "L18_start": [],
+  "L18_elara": [
+   {
+    "who": "elara",
+    "text": "Rowan. If you hear this, the shard has found you."
+   },
+   {
+    "who": "rowan",
+    "text": "Majesty! Are you hurt?"
+   },
+   {
+    "who": "elara",
+    "text": "Held in crystal, but unharmed. Listen. I was not honest with you."
+   },
+   {
+    "who": "elara",
+    "text": "My family built the crown on the Slime Bog. We knew. We chose calm."
+   },
+   {
+    "who": "elara",
+    "text": "Glorp did not steal it for power. He came to take back a home."
+   },
+   {
+    "who": "elara",
+    "text": "But the crown's light twists whatever it touches. End it. Free him."
+   },
+   {
+    "who": "elara",
+    "text": "I am proud of you. Even if you are angry with me."
+   },
+   {
+    "who": "rowan",
+    "text": "I'm not angry. I'll finish this, Majesty."
+   }
+  ],
+  "L18_mirabel": [
+   {
+    "who": "mirabel",
+    "text": "A secret kept three hundred years is not safer. Only older."
+   },
+   {
+    "who": "rowan",
+    "text": "What would you have done?"
+   },
+   {
+    "who": "mirabel",
+    "text": "Asked the bog what it wanted. Nobody ever did."
+   }
+  ],
+  "L18_pip": [
+   {
+    "who": "pip",
+    "text": "She sounded so tired. A queen shouldn't sound tired."
+   }
+  ],
+  "L18_end": [
+   {
+    "who": "pip",
+    "text": "So we're not fighting a villain."
+   },
+   {
+    "who": "rowan",
+    "text": "We're fighting a mistake. Mistakes still bite."
+   }
+  ],
+  "L19_start": [
+   {
+    "who": "pip",
+    "text": "I keep thinking about the bog. I'd be angry too."
+   }
+  ],
+  "L19_mirabel": [
+   {
+    "who": "mirabel",
+    "text": "One last riddle: what do you give away so you can keep it?"
+   },
+   {
+    "who": "rowan",
+    "text": "...Trust?"
+   },
+   {
+    "who": "mirabel",
+    "text": "Mercy. Keep it for when you meet the king."
+   },
+   {
+    "who": "mirabel",
+    "text": "Old sages do not climb fortress stairs. Go gently, squire."
+   }
+  ],
+  "L19_pip": [
+   {
+    "who": "pip",
+    "text": "Rowan, I'm so scared. But I want to be there."
+   },
+   {
+    "who": "rowan",
+    "text": "You'll be fine."
+   },
+   {
+    "who": "pip",
+    "text": "I'm going to be the brave one. Watch."
+   }
+  ],
+  "L19_end": [
+   {
+    "who": "rowan",
+    "text": "Her last riddle was the best one."
+   }
+  ],
+  "L20_start": [
+   {
+    "who": "rowan",
+    "text": "A frozen cavern. Something huge is breathing mist."
+   },
+   {
+    "who": "pip",
+    "text": "That's not mist. That's a SLIME."
+   }
+  ],
+  "boss_frost_slime_intro": [
+   {
+    "who": "frost_slime",
+    "text": "...c-cold... so cold... GRRRRR!"
+   },
+   {
+    "who": "pip",
+    "text": "I've got your left flank! Which is... over there. Far over there."
+   }
+  ],
+  "boss_frost_slime_defeated": [
+   {
+    "who": "frost_slime",
+    "text": "...warm... thank..."
+   },
+   {
+    "who": "rowan",
+    "text": "The crown twists them. It never asked them either."
+   }
+  ],
+  "L20_end": [
+   {
+    "who": "pip",
+    "text": "I fought a thing! A cold thing! I helped!"
+   },
+   {
+    "who": "rowan",
+    "text": "You did well, Pip."
+   },
+   {
+    "who": "pip",
+    "text": "...Can I carry the lantern sometime?"
+   },
+   {
+    "who": "rowan",
+    "text": "Soon."
+   }
+  ],
+  "L21_start": [
+   {
+    "who": "pip",
+    "text": "Dusk Fortress. Towers. Gloom. I love it. I hate it."
+   },
+   {
+    "who": "rowan",
+    "text": "Stay behind me."
+   },
+   {
+    "who": "pip",
+    "text": "No. Beside you."
+   }
+  ],
+  "L21_pip": [
+   {
+    "who": "pip",
+    "text": "My cap is lucky. Every hero needs a lucky cap."
+   },
+   {
+    "who": "rowan",
+    "text": "It's crooked."
+   },
+   {
+    "who": "pip",
+    "text": "It's a style."
+   }
+  ],
+  "L21_end": [
+   {
+    "who": "pip",
+    "text": "I cleared a room alone! Okay, one slime. But it was a big room!"
+   }
+  ],
+  "L22_start": [
+   {
+    "who": "rowan",
+    "text": "These halls were the Queen's guard. Now slimes wear their armour."
+   }
+  ],
+  "L22_pip": [
+   {
+    "who": "pip",
+    "text": "I knew some of them. Tomas always shared his jam."
+   },
+   {
+    "who": "pip",
+    "text": "I want this over. For Tomas. For Bram."
+   }
+  ],
+  "L22_end": [
+   {
+    "who": "rowan",
+    "text": "We keep going."
+   },
+   {
+    "who": "pip",
+    "text": "Obviously."
+   }
+  ],
+  "L23_start": [],
+  "L23_pip": [
+   {
+    "who": "pip",
+    "text": "My mum thinks I joined the pie guild. I never corrected her."
+   },
+   {
+    "who": "rowan",
+    "text": "She'd be proud."
+   },
+   {
+    "who": "pip",
+    "text": "Mortified. But proud. Both."
+   }
+  ],
+  "L23_end": [
+   {
+    "who": "rowan",
+    "text": "The Keep's spire is closer. I can see it past the clouds."
+   }
+  ],
+  "L24_start": [
+   {
+    "who": "rowan",
+    "text": "Ramparts in the wind. The spire is a black tooth in the sky."
+   }
+  ],
+  "L24_pip": [
+   {
+    "who": "pip",
+    "text": "Rowan? If something happens, don't stop. Promise me."
+   },
+   {
+    "who": "rowan",
+    "text": "Nothing will happen."
+   },
+   {
+    "who": "pip",
+    "text": "Promise."
+   },
+   {
+    "who": "rowan",
+    "text": "...I promise."
+   },
+   {
+    "who": "pip",
+    "text": "Good. Now I can be brave properly."
+   }
+  ],
+  "L24_end": [
+   {
+    "who": "pip",
+    "text": "Last stretch before the Jelly Knight's gate."
+   },
+   {
+    "who": "rowan",
+    "text": "Don't say 'last'."
+   },
+   {
+    "who": "pip",
+    "text": "Cursed it. Sorry."
+   }
+  ],
+  "L25_start": [
+   {
+    "who": "rowan",
+    "text": "The Knight's gate. The only way up to the Keep."
+   },
+   {
+    "who": "pip",
+    "text": "I'll scout ahead. The proper way. Not the cliff way."
+   }
+  ],
+  "L25_pip": [
+   {
+    "who": "pip",
+    "text": "Gate's open. Too quiet. I'll check the arch and--"
+   },
+   {
+    "who": "rowan",
+    "text": "Pip, wait!"
+   },
+   {
+    "who": "jelly_knight",
+    "text": "KRRRZZZZT!"
+   },
+   {
+    "who": "pip",
+    "text": "ROWAN! GET DOWN!"
+   },
+   {
+    "who": "rowan",
+    "text": "PIP!"
+   },
+   {
+    "who": "pip",
+    "text": "Heh... my cap. Lucky cap. Did it work?"
+   },
+   {
+    "who": "rowan",
+    "text": "It worked. You're fine. Stay with me."
+   },
+   {
+    "who": "pip",
+    "text": "Liar. You're a terrible liar."
+   },
+   {
+    "who": "pip",
+    "text": "I wasn't brave because I stopped being scared. I was scared and did it anyway."
+   },
+   {
+    "who": "pip",
+    "text": "Keep walking, Rowan. Tell Mum... the pie guild was real.",
+    "event": "pip_dies"
+   },
+   {
+    "who": "rowan",
+    "text": "Pip? ...Pip."
+   },
+   {
+    "who": "rowan",
+    "text": "I'll tell her. I promise."
+   }
+  ],
+  "boss_jelly_knight_intro": [
+   {
+    "who": "jelly_knight",
+    "text": "KRRSSH. HALT. INTRUDER."
+   },
+   {
+    "who": "rowan",
+    "text": "You took my friend. You will answer for that."
+   }
+  ],
+  "boss_jelly_knight_defeated": [
+   {
+    "who": "jelly_knight",
+    "text": "...armour... heavy... let it fall..."
+   },
+   {
+    "who": "rowan",
+    "text": "A slime in a guard's armour. Another one the crown ate."
+   }
+  ],
+  "L25_end": [
+   {
+    "who": "rowan",
+    "text": "Your cap, Pip. I'll carry it. And Bram's lantern."
+   },
+   {
+    "who": "rowan",
+    "text": "Two lights. I'm not alone. Not really."
+   }
+  ],
+  "L26_start": [
+   {
+    "who": "rowan",
+    "text": "The Slime Keep. Dark, wet, and awful."
+   },
+   {
+    "who": "rowan",
+    "text": "Lantern lit. Cap on my belt. Let's go."
+   }
+  ],
+  "L26_glorp": [
+   {
+    "who": "glorp",
+    "text": "Little knight. You are very loud for someone so quiet."
+   },
+   {
+    "who": "rowan",
+    "text": "Glorp? Show yourself!"
+   },
+   {
+    "who": "glorp",
+    "text": "I felt you climbing. Your steps are heavy. Heavier than your size."
+   },
+   {
+    "who": "glorp",
+    "text": "Come up. I will not stop you. I cannot afford to."
+   },
+   {
+    "who": "rowan",
+    "text": "Why?"
+   },
+   {
+    "who": "glorp",
+    "text": "Because I am so very tired."
+   }
+  ],
+  "L26_end": [
+   {
+    "who": "rowan",
+    "text": "He didn't attack. He asked me to come up. Why?"
+   }
+  ],
+  "L27_start": [],
+  "L27_glorp": [
+   {
+    "who": "glorp",
+    "text": "I am older than your kingdom, little knight. Older than the first queen."
+   },
+   {
+    "who": "glorp",
+    "text": "The Bog was my home. Warm, dark, alive. Then they built a crown to drink it."
+   },
+   {
+    "who": "rowan",
+    "text": "Elara told me."
+   },
+   {
+    "who": "glorp",
+    "text": "She did? Then she is braver than her mother."
+   },
+   {
+    "who": "glorp",
+    "text": "I asked them to stop. Three hundred years. They did not listen."
+   }
+  ],
+  "L27_end": [
+   {
+    "who": "rowan",
+    "text": "He asked. For three hundred years. Nobody listened."
+   }
+  ],
+  "L28_start": [
+   {
+    "who": "rowan",
+    "text": "The walls are weeping. This place is built from old slime."
+   }
+  ],
+  "L28_glorp": [
+   {
+    "who": "glorp",
+    "text": "I took the crown to carry the Bog back to life. To pour it home."
+   },
+   {
+    "who": "glorp",
+    "text": "But the light is hungry. It curdles us. My children turn to brutes."
+   },
+   {
+    "who": "glorp",
+    "text": "The Mud. The Wurm. The Pumpkin. The Frost. The Knight. All mine. All hurt."
+   },
+   {
+    "who": "rowan",
+    "text": "I'm sorry."
+   },
+   {
+    "who": "glorp",
+    "text": "Do not apologise. Not yet. First, finish."
+   }
+  ],
+  "L28_end": [
+   {
+    "who": "rowan",
+    "text": "I fought his children. And he let me."
+   }
+  ],
+  "L29_start": [
+   {
+    "who": "rowan",
+    "text": "The crown room. The air hums like a held breath."
+   }
+  ],
+  "L29_glorp": [
+   {
+    "who": "glorp",
+    "text": "I cannot take it off. Wearing it, I hold its light at bay. For now."
+   },
+   {
+    "who": "glorp",
+    "text": "At the top I will lose myself. Then you must end the crown. Not me, if you can."
+   },
+   {
+    "who": "rowan",
+    "text": "How?"
+   },
+   {
+    "who": "glorp",
+    "text": "It cannot be unmade. Only split. Two halves cannot drink."
+   },
+   {
+    "who": "glorp",
+    "text": "The sea will rage. The Bog will rest. And I will rest."
+   }
+  ],
+  "L29_end": [
+   {
+    "who": "rowan",
+    "text": "Split the crown. Free Glorp. Free Elara."
+   },
+   {
+    "who": "rowan",
+    "text": "For Bram. For Pip."
+   }
+  ],
+  "L30_start": [
+   {
+    "who": "rowan",
+    "text": "The throne room. The Dawn Crown burns red on a mountain of slime."
+   }
+  ],
+  "boss_slime_king_intro": [
+   {
+    "who": "glorp",
+    "text": "Little knight. It is louder now. It wants the Bog back, through me."
+   },
+   {
+    "who": "glorp",
+    "text": "Forgive me. Strike true."
+   },
+   {
+    "who": "slime_king",
+    "text": "GLOOOORRRRP!"
+   }
+  ],
+  "boss_slime_king_phase2": [
+   {
+    "who": "glorp",
+    "text": "Again! It is hungry! Do not hesitate!"
+   }
+  ],
+  "boss_slime_king_phase3": [
+   {
+    "who": "glorp",
+    "text": "R-Rowan... the light... NOW, while I can still fight it!"
+   },
+   {
+    "who": "slime_king",
+    "text": "KRRRRRHHHH!"
+   }
+  ],
+  "boss_slime_king_defeated": [
+   {
+    "who": "glorp",
+    "text": "It is splitting. Listen. It is quiet."
+   },
+   {
+    "who": "rowan",
+    "text": "Glorp! Are you hurt?"
+   },
+   {
+    "who": "glorp",
+    "text": "Tired. A good tired. Thank you, knight."
+   }
+  ],
+  "L30_end": [
+   {
+    "who": "glorp",
+    "text": "Look, Rowan. The crown... it is breaking, and it is gentle."
+   },
+   {
+    "who": "rowan",
+    "text": "It's over."
+   }
+  ]
+ },
+ "cutscenes": {
+  "intro": {
+   "next": "level:1",
+   "pages": [
+    {
+     "bg": "#5fb8e8",
+     "text": "Verdania. Green hills, a calm sea, a castle that smelled of fresh bread. Nobody remembered it ever being bad.",
+     "actors": [
+      {
+       "id": "tower",
+       "x": 0.5,
+       "y": 0.55,
+       "scale": 4,
+       "flip": false
+      },
+      {
+       "id": "island",
+       "x": 0.5,
+       "y": 0.85,
+       "scale": 4,
+       "flip": false
+      }
+     ],
+     "music_db": -12
+    },
+    {
+     "bg": "#f0b878",
+     "text": "Each dawn, Queen Elara wore the Dawn Crown on the balcony. And each dawn, the sea stayed gentle for one more day.",
+     "actors": [
+      {
+       "id": "elara",
+       "x": 0.35,
+       "y": 0.6,
+       "scale": 4,
+       "flip": false
+      },
+      {
+       "id": "crown",
+       "x": 0.65,
+       "y": 0.5,
+       "scale": 4,
+       "flip": false
+      }
+     ],
+     "music_db": -12
+    },
+    {
+     "bg": "#10142a",
+     "text": "But the Slime Bog had run dry at last. Its final dark waters spilled into the sea, and the sea turned black as ink.",
+     "actors": [
+      {
+       "id": "wave",
+       "x": 0.5,
+       "y": 0.7,
+       "scale": 5,
+       "flip": false
+      }
+     ],
+     "music_db": -16
+    },
+    {
+     "bg": "#10142a",
+     "text": "Out of the black water rose slimes. Hundreds of them, dripping and silent, marching on the castle.",
+     "actors": [
+      {
+       "id": "slime",
+       "x": 0.25,
+       "y": 0.7,
+       "scale": 4,
+       "flip": false
+      },
+      {
+       "id": "slime",
+       "x": 0.5,
+       "y": 0.75,
+       "scale": 4,
+       "flip": false
+      },
+      {
+       "id": "slime",
+       "x": 0.75,
+       "y": 0.7,
+       "scale": 4,
+       "flip": true
+      }
+     ],
+     "music_db": -16
+    },
+    {
+     "bg": "#1c1830",
+     "text": "Rowan, a squire who had only ever polished armour, hid in the laundry with a bucket on his head.",
+     "actors": [
+      {
+       "id": "rowan",
+       "x": 0.5,
+       "y": 0.65,
+       "scale": 5,
+       "flip": false
+      }
+     ],
+     "music_db": -16
+    },
+    {
+     "bg": "#10142a",
+     "text": "Up the tower stairs climbed Glorp, the ancient Slime King. Slow. Tired. The crown waited on its pedestal.",
+     "actors": [
+      {
+       "id": "tower",
+       "x": 0.5,
+       "y": 0.5,
+       "scale": 5,
+       "flip": false
+      },
+      {
+       "id": "glorp",
+       "x": 0.5,
+       "y": 0.8,
+       "scale": 4,
+       "flip": false
+      }
+     ],
+     "music_db": -18
+    },
+    {
+     "bg": "#050510",
+     "text": "He lifted it with shaking hands. The Dawn Crown flickered once. Then its light went dark.",
+     "actors": [
+      {
+       "id": "crown",
+       "x": 0.5,
+       "y": 0.5,
+       "scale": 6,
+       "flip": false
+      }
+     ],
+     "music_db": -20
+    },
+    {
+     "bg": "#2a0f14",
+     "text": "Darkness rolled out of the tower. The hills cracked, the island split, and the castle fell into the sea.",
+     "actors": [
+      {
+       "id": "island",
+       "x": 0.3,
+       "y": 0.7,
+       "scale": 4,
+       "flip": false
+      },
+      {
+       "id": "island",
+       "x": 0.7,
+       "y": 0.75,
+       "scale": 4,
+       "flip": true
+      }
+     ],
+     "music_db": -18
+    },
+    {
+     "bg": "#1c2a30",
+     "text": "When Rowan crawled out, the laundry was gone. So were the walls. Only a fallen knight's sword lay in the grass.",
+     "actors": [
+      {
+       "id": "rowan",
+       "x": 0.5,
+       "y": 0.7,
+       "scale": 5,
+       "flip": false
+      }
+     ],
+     "music_db": -16
+    },
+    {
+     "bg": "#5fb8e8",
+     "text": "He lifted it with both hands. It was heavy. He was small. He went anyway.",
+     "actors": [
+      {
+       "id": "rowan",
+       "x": 0.5,
+       "y": 0.7,
+       "scale": 5,
+       "flip": false
+      },
+      {
+       "id": "flag",
+       "x": 0.8,
+       "y": 0.6,
+       "scale": 4,
+       "flip": false
+      }
+     ],
+     "music_db": -12
+    }
+   ]
+  },
+  "ending": {
+   "next": "cutscene:credits",
+   "pages": [
+    {
+     "bg": "#1a0a1e",
+     "text": "The blade fell. The Dawn Crown cracked, then split in two, like a breath held for three hundred years.",
+     "actors": [
+      {
+       "id": "crown",
+       "x": 0.5,
+       "y": 0.5,
+       "scale": 7,
+       "flip": false
+      }
+     ],
+     "music_db": -14
+    },
+    {
+     "bg": "#2a3a5a",
+     "text": "The red light died. Far to the east, in a dry hollow, the Slime Bog began to fill.",
+     "actors": [
+      {
+       "id": "wave",
+       "x": 0.5,
+       "y": 0.75,
+       "scale": 5,
+       "flip": false
+      },
+      {
+       "id": "slime",
+       "x": 0.5,
+       "y": 0.6,
+       "scale": 4,
+       "flip": false
+      }
+     ],
+     "music_db": -14
+    },
+    {
+     "bg": "#a8d8f0",
+     "text": "The crystal around Queen Elara melted. She stood in the doorway, pale and trembling.",
+     "actors": [
+      {
+       "id": "elara",
+       "x": 0.35,
+       "y": 0.65,
+       "scale": 5,
+       "flip": false
+      },
+      {
+       "id": "rowan",
+       "x": 0.65,
+       "y": 0.7,
+       "scale": 5,
+       "flip": true
+      }
+     ],
+     "music_db": -12
+    },
+    {
+     "bg": "#a8d8f0",
+     "text": "'I am sorry, Rowan. My family hid our sin, and I sent a child to mend it.'",
+     "actors": [
+      {
+       "id": "elara",
+       "x": 0.35,
+       "y": 0.65,
+       "scale": 5,
+       "flip": false
+      },
+      {
+       "id": "rowan",
+       "x": 0.65,
+       "y": 0.7,
+       "scale": 5,
+       "flip": true
+      }
+     ],
+     "music_db": -12
+    },
+    {
+     "bg": "#a8d8f0",
+     "text": "'You sent a knight,' said Rowan. 'I just needed someone to tell me I was one.'",
+     "actors": [
+      {
+       "id": "elara",
+       "x": 0.35,
+       "y": 0.65,
+       "scale": 5,
+       "flip": false
+      },
+      {
+       "id": "rowan",
+       "x": 0.65,
+       "y": 0.7,
+       "scale": 5,
+       "flip": true
+      }
+     ],
+     "music_db": -12
+    },
+    {
+     "bg": "#f0c870",
+     "text": "Elara gave him half the crown. 'Rise, Rowan. Knight-King of Verdania. Share this land, with every living thing.'",
+     "actors": [
+      {
+       "id": "rowan",
+       "x": 0.5,
+       "y": 0.65,
+       "scale": 6,
+       "flip": false
+      },
+      {
+       "id": "crown",
+       "x": 0.5,
+       "y": 0.3,
+       "scale": 4,
+       "flip": false
+      }
+     ],
+     "music_db": -10
+    },
+    {
+     "bg": "#f0c870",
+     "text": "From the shadows, Glorp rasped, 'Knight-King. Good title.' A pause. 'Sad one.'",
+     "actors": [
+      {
+       "id": "glorp",
+       "x": 0.65,
+       "y": 0.7,
+       "scale": 5,
+       "flip": false
+      },
+      {
+       "id": "rowan",
+       "x": 0.35,
+       "y": 0.7,
+       "scale": 5,
+       "flip": false
+      }
+     ],
+     "music_db": -10
+    },
+    {
+     "bg": "#1c2440",
+     "text": "On the black shore, Rowan hung Bram's lantern on the broken ferry dock. It burns every night, for any boat that needs it.",
+     "actors": [
+      {
+       "id": "lantern",
+       "x": 0.5,
+       "y": 0.5,
+       "scale": 6,
+       "flip": false
+      },
+      {
+       "id": "wave",
+       "x": 0.5,
+       "y": 0.85,
+       "scale": 5,
+       "flip": false
+      }
+     ],
+     "music_db": -12
+    },
+    {
+     "bg": "#1c2440",
+     "text": "He pinned Pip's cap on the highest tower of the Keep. Then he told Pip's mum the pie guild was real. She cried, and made him a pie.",
+     "actors": [
+      {
+       "id": "cap",
+       "x": 0.5,
+       "y": 0.5,
+       "scale": 6,
+       "flip": false
+      },
+      {
+       "id": "tower",
+       "x": 0.5,
+       "y": 0.8,
+       "scale": 3,
+       "flip": false
+      }
+     ],
+     "music_db": -12
+    },
+    {
+     "bg": "#8fd0f0",
+     "text": "The sea settled. The Bog woke. Slimes and people shared the meadow. And the Knight-King never once stopped missing them.",
+     "actors": [
+      {
+       "id": "rowan",
+       "x": 0.5,
+       "y": 0.65,
+       "scale": 5,
+       "flip": false
+      },
+      {
+       "id": "slime",
+       "x": 0.72,
+       "y": 0.72,
+       "scale": 4,
+       "flip": false
+      }
+     ],
+     "music_db": -10
+    }
+   ]
+  },
+  "credits": {
+   "next": "menu",
+   "pages": [
+    {
+     "bg": "#10142a",
+     "text": "KNIGHT KING",
+     "actors": [
+      {
+       "id": "rowan",
+       "x": 0.5,
+       "y": 0.6,
+       "scale": 6,
+       "flip": false
+      }
+     ],
+     "music_db": -12
+    },
+    {
+     "bg": "#10142a",
+     "text": "A story of a squire, a ferryman, a sage, a scout, and one very tired slime.",
+     "actors": [
+      {
+       "id": "glorp",
+       "x": 0.5,
+       "y": 0.6,
+       "scale": 5,
+       "flip": false
+      }
+     ],
+     "music_db": -12
+    },
+    {
+     "bg": "#10142a",
+     "text": "Story, art, music and code: original, made for this game.",
+     "actors": [
+      {
+       "id": "tower",
+       "x": 0.5,
+       "y": 0.6,
+       "scale": 4,
+       "flip": false
+      }
+     ],
+     "music_db": -12
+    },
+    {
+     "bg": "#10142a",
+     "text": "Built with the Godot Engine.",
+     "actors": [
+      {
+       "id": "flag",
+       "x": 0.5,
+       "y": 0.6,
+       "scale": 4,
+       "flip": false
+      }
+     ],
+     "music_db": -12
+    },
+    {
+     "bg": "#1c2440",
+     "text": "For Bram, who carried folk across. The lantern is lit.",
+     "actors": [
+      {
+       "id": "lantern",
+       "x": 0.5,
+       "y": 0.55,
+       "scale": 6,
+       "flip": false
+      }
+     ],
+     "music_db": -14
+    },
+    {
+     "bg": "#1c2440",
+     "text": "For Pip, who was scared and did it anyway. The cap flies high.",
+     "actors": [
+      {
+       "id": "cap",
+       "x": 0.5,
+       "y": 0.55,
+       "scale": 6,
+       "flip": false
+      }
+     ],
+     "music_db": -14
+    },
+    {
+     "bg": "#10142a",
+     "text": "Thanks for playing.",
+     "actors": [
+      {
+       "id": "rowan",
+       "x": 0.5,
+       "y": 0.6,
+       "scale": 6,
+       "flip": false
+      }
+     ],
+     "music_db": -12
+    }
+   ]
+  },
+  "bram_death": {
+   "next": "",
+   "pages": [
+    {
+     "bg": "#1c2440",
+     "text": "The ropes parted. The bridge fell away. On the far side, a small light burned for a moment among the red.",
+     "actors": [
+      {
+       "id": "lantern",
+       "x": 0.5,
+       "y": 0.5,
+       "scale": 6,
+       "flip": false
+      }
+     ],
+     "music_db": -22
+    },
+    {
+     "bg": "#1c2440",
+     "text": "Then it was only the wind in the autumn leaves. And Pip, crying quietly, trying not to make noise.",
+     "actors": [
+      {
+       "id": "pip",
+       "x": 0.35,
+       "y": 0.7,
+       "scale": 4,
+       "flip": false
+      },
+      {
+       "id": "rowan",
+       "x": 0.65,
+       "y": 0.7,
+       "scale": 4,
+       "flip": true
+      }
+     ],
+     "music_db": -22
+    }
+   ]
+  },
+  "pip_death": {
+   "next": "",
+   "pages": [
+    {
+     "bg": "#14101e",
+     "text": "The blast cleared. A crooked cap lay on the stones, its feather still stirring.",
+     "actors": [
+      {
+       "id": "cap",
+       "x": 0.5,
+       "y": 0.5,
+       "scale": 6,
+       "flip": false
+      }
+     ],
+     "music_db": -24
+    },
+    {
+     "bg": "#14101e",
+     "text": "Rowan sat there a long time. Then he stood, and picked up the cap. And he kept his promise, and kept walking.",
+     "actors": [
+      {
+       "id": "rowan",
+       "x": 0.5,
+       "y": 0.7,
+       "scale": 5,
+       "flip": false
+      }
+     ],
+     "music_db": -24
+    }
+   ]
+  }
+ }
+}
