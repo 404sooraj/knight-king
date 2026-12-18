@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/checkpoint.gd" id="1_cp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flag.png" id="flag"]
+
+[sub_resource type="AtlasTexture" id="F0"]
+atlas = ExtResource("flag")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="F1"]
+atlas = ExtResource("flag")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="F2"]
+atlas = ExtResource("flag")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="F3"]
+atlas = ExtResource("flag")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="F4"]
+atlas = ExtResource("flag")
+region = Rect2(64, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="F5"]
+atlas = ExtResource("flag")
+region = Rect2(80, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="F6"]
+atlas = ExtResource("flag")
+region = Rect2(96, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="F7"]
+atlas = ExtResource("flag")
+region = Rect2(112, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_flag"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("F0")
+}],
+"loop": true,
+"name": &"inactive",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("F1")
+}, {
+"duration": 1.0,
+"texture": SubResource("F2")
+}, {
+"duration": 1.0,
+"texture": SubResource("F3")
+}],
+"loop": false,
+"name": &"raise",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("F4")
+}, {
+"duration": 1.0,
+"texture": SubResource("F5")
+}, {
+"duration": 1.0,
+"texture": SubResource("F6")
+}, {
+"duration": 1.0,
+"texture": SubResource("F7")
+}],
+"loop": true,
+"name": &"active",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cp"]
+size = Vector2(20, 40)
+
+[node name="Checkpoint" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_cp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_flag")
+animation = &"inactive"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_cp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
